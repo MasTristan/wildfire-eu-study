@@ -1,0 +1,7 @@
+measured_on,item,files,http_status,mb,url
+2026-11-30,"GHS-POP R2023A 1 km, epoque 2015",1,200,320.436,https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2015_GLOBE_R2023A_54009_1000/V1-0/GHS_POP_E2015_GLOBE_R2023A_54009_1000_V1_0.zip
+2026-11-30,"GHS-POP R2023A 1 km, epoque 2020",1,200,322.294,https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_1000/V1-0/GHS_POP_E2020_GLOBE_R2023A_54009_1000_V1_0.zip
+2026-11-30,GRIP4 densite routiere totale 5 arcmin,1,200,3.64167,https://zenodo.org/records/6420961/files/GRIP4_density_total.zip
+2026-11-30,OpenStreetMap Europe (extrait Geofabrik),1,200,35596.3,https://download.geofabrik.de/europe-latest.osm.pbf
+2026-11-30,"Copernicus DEM GLO-90, tuiles des points de depart",664,"200: 664, autres: 0",2382.51,https://copernicus-dem-90m.s3.eu-central-1.amazonaws.com/{name}/{name}.tif
+2026-11-30,"ERA5 statique mondial depuis ARCO (9 champs, une heure)",9,voir f06,8.65994,ARCO-ERA5

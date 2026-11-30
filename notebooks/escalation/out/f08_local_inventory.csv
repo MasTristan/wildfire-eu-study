@@ -1,0 +1,14 @@
+item,detail,mb,share_of_population_inside
+static_greece.nc,champs statiques ERA5 0.25 deg : cvh cvl tvh tvl lsm z,0.08406,0.103638
+static_iberia.nc,champs statiques ERA5 0.25 deg : cvh cvl tvh tvl lsm z,0.091923,0.240361
+recherche *corine*,aucun fichier,0,
+recherche *clc*,aucun fichier,0,
+recherche *dem*.tif,aucun fichier,0,
+recherche *ghs*,aucun fichier,0,
+recherche *worldpop*,aucun fichier,0,
+recherche *grip*,aucun fichier,0,
+recherche *road*,aucun fichier,0,
+recherche *.osm.pbf,aucun fichier,0,
+recherche *land_cover*,aucun fichier,0,
+recherche *landcover*,dim_landcover.parquet fact_burntarea_landcover.parquet,0.013918,
+recherche *natura*,aucun fichier,0,
