@@ -64,7 +64,10 @@ known-first-party = ["src"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
+# notebooks/ is not type-checked: it holds the archived scripts of the Q1 spike,
+# kept as the record of what was run, not as maintained code. ruff still lints it.
+exclude = ["^notebooks/"]
 ignore_missing_imports = true
 warn_unused_ignores = true
 warn_redundant_casts = true

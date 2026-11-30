@@ -7,9 +7,9 @@ sync:            ## create or update the virtualenv from uv.lock
 	uv sync
 
 lint:            ## ruff, no auto-fix
-	uv run ruff check src tests scripts
+	uv run ruff check .
 
-type:            ## mypy over src and tests
+type:            ## mypy over src, tests and scripts
 	uv run mypy
 
 test:            ## pytest; data-dependent tests skip when parquets are absent
