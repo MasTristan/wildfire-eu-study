@@ -5,12 +5,12 @@ mieux que les références simples ?
 
 Écrit le 2026-11-30, à partir des comptages de [FEASIBILITY.md](FEASIBILITY.md). Aucun modèle n'a
 été entraîné et aucun lien entre variable explicative et cible n'a été mesuré. Version en vigueur :
-amendement 1 du 2026-11-30 (section 16).
+amendement 2 du 2026-11-30 (section 16).
 
 ## 0. Statut
 
-**Aucun point ouvert.** La formulation A du critère est retenue (section 8). On appelle **premier
-entraînement** le premier ajustement d'un modèle (références comprises) ou le premier croisement d'une
+**Aucun point ouvert.** La formulation A du critère est retenue (section 8), décision par délégation du
+propriétaire. On appelle **premier entraînement** le premier ajustement d'un modèle (références comprises) ou le premier croisement d'une
 variable avec la cible. Il n'a lieu qu'après les contrôles consignés de la section 2.
 
 Après le premier entraînement, ne changent plus : la question, la population, la cible, le découpage,
@@ -34,7 +34,10 @@ disponible le jour même.
 
 ## 2. Population, cible, découpage
 
-- Source : périmètres EFFIS, tels que chargés par `common.load_perimeters` ; clé `id`.
+- Source : périmètres EFFIS, tels que chargés par `common.load_perimeters` ; identifiant `id`.
+- Clé de jointure de toutes les tables de variables : `fire_id`, égale au `fire_event_key` de
+  `fact_fireevent`, soit `"EFFIS_" + id` du périmètre. Le code d'assemblage vérifie la bijection entre
+  ces clés et la population de 21 909 feux, et échoue sinon.
 - Population (`common.population`) : surface finale de 30 ha ou plus, pays des cinq groupes
   européens de `common.py` (`EUROPE_GROUPS`, 38 pays), `FIREDATE` en 2018-2025. Tous les mois.
 - Cible principale : surface finale (`AREA_HA`) de **500 ha ou plus**. Sensibilité : 1 000 ha ou plus.
@@ -55,12 +58,12 @@ tableau doivent être retrouvés exactement.
 **Contrôles consignés avant le premier entraînement**, dans `out/pretraining_checks.md`, commité.
 Aucun ne touche la cible.
 
-1. Date de J : sur 2018-2023 (Espagne, Portugal, Grèce), écart entre `FIREDATE` et la première
+1. Date de J : sur 2019-2023 (Espagne, Portugal, Grèce), écart entre `FIREDATE` et la première
    détection VIIRS en jour UTC, à partir des sorties de FEASIBILITY.md
    (`out/f03_viirs_date_offset.csv`), avec le fuseau supposé de `FIREDATE`. EFFIS ne documente pas ce
    fuseau ; la sortie existante compare la date de `FIREDATE`, prise telle quelle, à la date
-   d'acquisition VIIRS (UTC). Elle couvre 2019-2023, VIIRS local ne contenant pas 2018 : c'est consigné
-   avec le résultat.
+   d'acquisition VIIRS (UTC). Limite : 2018 n'est pas couvert par ces sorties, la date de J n'y est pas
+   contrôlée.
 2. Pays : nombre de feux dont le pays Natural Earth (section 3) diffère du code EFFIS.
 3. Part de manquants par colonne sur 2018-2023 (section 4).
 
@@ -85,7 +88,9 @@ valeurs journalières sont des journées UTC. Toutes les colonnes journalières 
 | Pays | catégorielle, 38 codes dans l'ordre alphabétique | | 1 |
 
 Les **13 colonnes statiques** sont celles du relief (3), de l'occupation du sol (8), de la population
-et des routes (2).
+et des routes (2). `lc_other`, colonne de bouclage des parts d'occupation du sol, n'entre jamais dans un
+modèle : les 8 colonnes `lc_*` du tableau sont les seules. L'occupation du sol vient des couches CORINE
+2012 et 2018 redistribuées (Zenodo 12696960), qui ne couvrent pas la Turquie (section 4).
 
 - Le disque est centré sur le centroïde du périmètre final, faute de position de départ.
 - `pays` : pays Natural Earth contenant le centroïde (`src/ingest/geo_ref.py`) ; si le point n'est
@@ -128,6 +133,14 @@ Variables **obligatoires** : FWI de J-7 à J, `tmax`, `rh_min`, `wind10_mean` et
 | Feu de la population absent d'un fichier livré | Compléter l'extraction : la jointure couvre les 21 909 feux, aucun n'est retiré. |
 | Couverture du holdout | Avant le passage, seuls les manquants de 2024-2025 sont comptés. Si une colonne dépasse de plus de 5 points sa part de manquants de 2018-2023, l'extraction est corrigée avant le passage ; si c'est impossible, le passage a lieu avec les manquants et le verdict le dit. |
 | J+1 ou J+2 absents | La variante PP n'est pas faite, et c'est écrit. |
+
+**Cas constaté avant tout entraînement : occupation du sol en Turquie.** La source ne couvre pas la
+Turquie. Les 8 parts `lc_*` manquent pour 10,3 % des feux de 2018-2023 et 15,8 % de ceux de 2024-2025
+(2 627 feux turcs et 1 moldave), soit un écart de 5,5 points, au-delà de la tolérance de 5 points. La
+règle « si c'est impossible, le passage a lieu avec les manquants et le verdict le dit » s'applique,
+sauf si des rasters CORINE officiels couvrant la Turquie sont livrés avant le premier entraînement
+(amendement 3). Après le premier entraînement, cette couverture n'est plus corrigée. Les parts restent
+dans le modèle (moins de 20 % de manquants sur 2018-2023). Sensibilité S6 (section 10).
 
 ## 5. Modèle complet et réglage
 
@@ -226,7 +239,8 @@ Calculées sur le holdout réuni (2024-2025), puis sur 2024 et 2025.
 
 ## 8. Critère de décision
 
-**Formulation retenue : A.** Comparaisons sur les valeurs non arrondies. « Borne basse » : percentile
+**Formulation retenue : A**, condition 3 à 0,02 comprise : décision par délégation du propriétaire,
+comme les autres décisions de l'amendement 1. Comparaisons sur les valeurs non arrondies. « Borne basse » : percentile
 2,5 de G ; « borne haute » : percentile 97,5.
 
 ### Formulation A (retenue) : effet réuni, reproduit chaque année
@@ -351,6 +365,7 @@ Les autres ne le changent pas.
 | S3, feux isolés | mêmes prédictions, sur les feux sans autre feu de la population à 10 km (puis 25 km) dont la date est entre J-7 et J ; B0 = taux des feux isolés des années d'ajustement. Le voisinage sert à choisir le sous-ensemble, jamais de variable |
 | S4, position VIIRS | Espagne, Portugal, Grèce, feux des années de test des plis (2021-2023) ayant une détection VIIRS S-NPP à moins de 500 m du périmètre et à 5 jours près ; position = moyenne des détections du premier jour détecté. Les modèles des plis, ajustés sur les centroïdes, scorent les mêmes feux avec les variables au centroïde puis à la position VIIRS (`pays` et score B3 recalculés à la position évaluée). Demande une extraction complémentaire : si elle n'est pas faite, c'est écrit. Pas de volet sur le holdout (VIIRS local jusqu'en 2023) |
 | S5, blocs larges | intervalles de G refaits avec pour bloc la semaine ISO, tous pays réunis (section 7) |
+| S6, sans la Turquie | métriques de l'analyse principale sans les feux de Turquie (code EFFIS `TR`), mêmes prédictions ; B0 recalculé sans la Turquie sur les années d'ajustement. Rapportée, jamais décisive |
 
 ## 11. Ce qui reste intéressant si le critère échoue (exploratoire)
 
@@ -394,8 +409,8 @@ exception : le recalage d'intercept de lecture de la section 7, dans le programm
 ajouté à la section 16, commité et poussé **avant** le passage. Les sections concernées sont réécrites,
 la section 16 dit ce qu'elles disaient, et le texte antérieur reste dans l'historique git. Avant le
 premier entraînement, un amendement peut porter sur tout. Après, il peut porter sur les variables du
-modèle complet, la grille, la source ou la correction d'une extraction, jamais sur la liste de la
-section 0. Une nouvelle grille vaut aussi pour B2, B4 et B5. Après l'ouverture du holdout, aucun
+modèle complet, la grille, la source ou la correction d'une extraction (sauf la couverture de
+l'occupation du sol en Turquie, section 4), jamais sur la liste de la section 0. Une nouvelle grille vaut aussi pour B2, B4 et B5. Après l'ouverture du holdout, aucun
 amendement.
 
 ## 13. Fuites interdites et contrôles
@@ -410,7 +425,8 @@ amendement.
 | `geometry`, `centroid_lat`, `centroid_lon`, comme variables | forme finale (le centroïde ne sert que de position) |
 | `COUNTRY`, `country_key` comme variable | attribués depuis le périmètre : remplacés par `pays` |
 | Heure de `FIREDATE` | suit la détection ou la cartographie |
-| `PROVINCE`, `COMMUNE`, `commune_key`, `id`, `fire_event_key` | quasi-identifiants |
+| `PROVINCE`, `COMMUNE`, `commune_key`, `id`, `fire_event_key`, `fire_id`, comme variables | quasi-identifiants (`fire_id` ne sert qu'à la jointure) |
+| `lc_other` | colonne de bouclage des parts, hors des variables déclarées |
 | `cause_key` | établie après coup |
 | Feux récents ou voisins, nombre de feux du jour | périmètres non publiés au jour J (la climatologie de B3 ne lit que des années d'apprentissage, année du feu exclue) |
 | Climatologie des grands feux comme variable | utilise la cible : n'entre que dans B3 et, par le score B3, dans B4 ; jamais dans le modèle complet, ses variantes ni B5 |
@@ -423,7 +439,7 @@ Contrôles automatiques à écrire avec le code ; chacun fait échouer le progra
 | C1 | La liste des colonnes de chaque modèle est exactement la liste blanche des sections 3 et 6, moins les absences déclarées : 80 en principale, 72 en J-1, 67 en NS, 96 en PP ; B2 et B2-J-1 : 3 ; B2-PP : 5 ; B4 et B4-J-1 : 4 ; B4-PP : 6 ; B5 : 66. |
 | C2 | Décalage de jour maximal de la météo et du FWI : 0 en principale, -1 en J-1, +2 en PP ; date de chaque valeur égale à J plus le décalage. |
 | C3 | Fin de la décade SPEI strictement avant J ; millésime d'occupation du sol inférieur à l'année du feu ; époque de population inférieure ou égale à l'année du feu. |
-| C4 | Effectifs et positifs de 2018-2023, effectifs de 2024-2025, jointure une ligne par `id` ; positifs du holdout vérifiés pendant le passage. |
+| C4 | Effectifs et positifs de 2018-2023, effectifs de 2024-2025, bijection entre les `fire_id` de chaque table de variables et les 21 909 feux de la population ; positifs du holdout vérifiés pendant le passage. |
 | C5 | Aucune ligne de 2024-2025 dans un ajustement (hors recalage de lecture de la section 7) ni dans E ; E ne contient que des années d'apprentissage du pli, ou 2018-2023 au holdout, et jamais l'année du feu scoré. |
 | C6 | Prédictions brutes du holdout (modèles et références) identiques quand la cible de 2024-2025 est supprimée ou permutée. |
 | C7 | Étiquettes d'apprentissage permutées (graine 42) : compétence de Brier sur les plis inférieure à 0,01. |
@@ -439,12 +455,15 @@ Le holdout est gelé pour cette question, pas vierge pour le dépôt.
   comprises, sans variable explicative.
 - La carte de modèle Q2 utilise des surfaces jusqu'en 2025 ; le spike Q1 a testé sur 2022-2023.
 - Le calcul de précision de la section 8 utilise les comptages du holdout.
+- La part des feux de 2024-2025 sans occupation du sol a été comptée (section 4).
 
 ## 15. Limites à rappeler dans le verdict
 
 Résultat conditionnel à l'atteinte de 30 ha ; rétrospectif (réanalyse, météo et FWI du jour J
 supposés connus) ; position et variables locales tirées du centroïde final ; `FIREDATE` incertaine
-(première détection le lendemain dans 10,5 % des cas contrôlés) ; maturité inégale des étiquettes
+(première détection le lendemain dans 10,5 % des cas contrôlés, sur 2019-2023 ; 2018 non contrôlé) ;
+occupation du sol manquante en Turquie (10,3 % des feux de 2018-2023, 15,8 % de 2024-2025, avec 1 feu
+moldave), sauf amendement 3 ; maturité inégale des étiquettes
 (les périmètres 2016-2021 ont été retraités en bloc plus tard, ceux de 2024-2025 sont récents ; le
 manifeste consigne la date de l'instantané) ; effort de cartographie variable par pays et par an ;
 Ukraine, Russie, Afrique du Nord et Levant hors champ ; deux années de test ; feux groupés dans le
@@ -490,6 +509,25 @@ Mises en cohérence, pour qu'aucune section ne contredise ces changements :
 - les sections amendées sont réécrites, l'historique git gardant le texte antérieur, alors que la
   version précédente demandait de laisser le texte d'origine en place (12) ;
 - le tableau de précision est recalculé avec la nouvelle condition 3 (8, annexe).
+
+### Amendement 2, 2026-11-30, avant tout entraînement
+
+Aucun modèle ajusté, aucune donnée lue pour l'écrire. Les parts de manquants de l'occupation du sol
+sont des comptages de couverture de l'extraction statique, permis par les sections 2 et 12. Le texte
+antérieur est celui du commit `d603615`.
+
+| N° | Changement (sections) | Avant | Raison |
+|---|---|---|---|
+| 1 | Formulation A, condition 3 à 0,02 et décisions de l'amendement 1 : décisions par délégation du propriétaire (0, 8) | non attribuées | délégation de l'arbitrage méthodologique par le propriétaire le 2026-11-30 |
+| 2 | Clé de jointure `fire_id` = `fire_event_key`, bijection vérifiée avec les 21 909 feux (2, 13) | clé `id` | les tables de variables sont indexées par la clé de `fact_fireevent` |
+| 3 | `lc_other` n'entre dans aucun modèle (3, 13) | non citée | colonne de bouclage, hors des variables déclarées |
+| 4 | Occupation du sol absente en Turquie : passage avec les manquants, sauf rasters CORINE officiels avant le premier entraînement (amendement 3) ; sensibilité S6 ; limite (3, 4, 10, 12, 14, 15) | cas non prévu au-delà de la règle générale | la source ouverte ne couvre pas la Turquie ; écart de 5,5 points entre 2018-2023 et 2024-2025 |
+| 5 | Contrôle de la date sur 2019-2023, limite écrite (2, 15) | demandé sur 2018-2023 | les sorties de la faisabilité ne couvrent pas 2018 |
+| 6 | Les mises en cohérence de l'amendement 1 sont validées telles quelles | à relire | décision par délégation du propriétaire |
+
+Mises en cohérence : S6 identifie la Turquie par le code EFFIS ; passé le premier entraînement, la
+couverture de l'occupation du sol en Turquie n'est plus corrigée, ce qui restreint la section 12 ;
+`fire_id` rejoint les variables interdites.
 
 ## Annexe : calcul de précision
 
