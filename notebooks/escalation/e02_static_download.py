@@ -45,13 +45,13 @@ MD5 = {
 }
 
 SOURCES = {
-    "dem": ("Copernicus DEM GLO-90, 2021 release (AWS open data)",
+    "dem": ("Copernicus DEM GLO-90, version 2021, issu de TanDEM-X (AWS open data)",
             "Licence Copernicus DEM GLO-90 (libre et gratuite)",
             "produced using Copernicus WorldDEM-90 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space "
             "GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"),
     "ghs_pop": ("GHS-POP R2023A, 1 km Mollweide, epoques 2015 et 2020",
                 "CC BY 4.0 (copyright.txt du serveur JRC)", "(c) European Union, GHSL, GHS-POP R2023A"),
-    "grip4": ("GRIP4, densite routiere totale, 5 arcmin (Zenodo 6420961)",
+    "grip4": ("GRIP4, version 4 publiee en 2018, densite routiere totale, 5 arcmin (Zenodo 6420961)",
               "contradictoire : champ de la notice CC BY 4.0, texte de la description CC0 ; traitee en CC BY 4.0",
               "Meijer et al. 2018, doi 10.1088/1748-9326/aabd42 ; doi 10.5281/zenodo.6420961"),
     "clc": ("CORINE Land Cover, couches de comptabilite 2012 et 2018 100 m, redistribuees par LAMASUS (Zenodo 12696960)",
