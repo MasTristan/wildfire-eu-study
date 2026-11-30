@@ -250,7 +250,9 @@ spike Q1, atteints ou manqués face à un modèle de compétence presque nulle.
 
 1. Préalables, tous commités et poussés : amendement 1 ; manifeste des données ; code complet ;
    contrôles de la section 13 verts ; `EXPLORATORY.md` à jour ; répétition à blanc du programme entier
-   avec 2022-2023 en pseudo-holdout (apprentissage 2018-2021).
+   avec 2022-2023 en pseudo-holdout (apprentissage 2018-2021). Les contrôles qui touchent la cible ou
+   les prédictions de 2024-2025 (positifs de C4, C6) s'exécutent pendant le passage, avant tout calcul
+   de métrique ; avant lui, ils sont éprouvés sur le pseudo-holdout.
 2. Les fichiers de développement ne contiennent la cible que pour 2018-2023. La cible de 2024-2025
    n'est lue que par le programme de passage, sur option explicite.
 3. **Une seule commande**, depuis un arbre git propre, sur un commit poussé. Elle refuse de démarrer si
