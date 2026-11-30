@@ -11,13 +11,15 @@ cité dans une carte se retrouve avec une commande de sa section Reproduire.
 
 | Question | Carte | Modèle | Run MLflow | Statut |
 |---|---|---|---|---|
-| Q1 : un modèle qui voit plus que l'indice météo prédit-il mieux les départs de feu ? | [Q1, spike d'occurrence](q1-ignition-spike.md) | LightGBM, cinq modèles en escalier | `q1_spike`, `73450271a109409e95ea4851cea5ad77` | critère non atteint, GO réduit, Ibérie et Grèce 2019 à 2023 |
-| Q2 : quelle taille ont les feux rares ? | [Q2, queue des tailles de feux](q2-tail-risk.md) | Pareto généralisée au-dessus d'un seuil, par pays | `b47581300d4b4f2a828fffa5b76530e3` | 8 pays de l'UE publiés, niveaux de retour pour 6 (forme sous 1), loi rejetée par le test d'adéquation pour 3 |
-| Q3 : quelle part de la surface brûlée la météo explique-t-elle ? | [Q3, attribution à la météo](q3-attribution.md) | régression à effets fixes et modèle bayésien hiérarchique | `31eb92ec7227401cb036848ecf438a60` (fréquentiste), `e1b00cc4742b4bd58a6ff0825c8f7e7b` (bayésien), `9a6e2948b6e147c3b1f2fd46d8f6bc23` (robustesse) | jours de danger et SPEI robustes ; pluie et température non distinguables de zéro |
+| Q1 : un modèle qui voit plus que l'indice météo localise-t-il mieux les débuts de feu ? | [Q1, spike d'occurrence](q1-ignition-spike.md) | LightGBM, cinq modèles en escalier | `q1_spike`, `73450271a109409e95ea4851cea5ad77` | critère non atteint (gain de Brier de 7,9 % en 2022 pour 10 % exigés), GO réduit, Ibérie et Grèce 2019 à 2023 |
+| Q2 : quelle taille ont les feux rares ? | [Q2, queue des tailles de feux](q2-tail-risk.md) | Pareto généralisée au-dessus d'un seuil, par pays | `b47581300d4b4f2a828fffa5b76530e3` | 8 pays de l'UE étudiés, niveaux de retour publiés pour 6 (forme sous 1), loi rejetée par le test d'adéquation pour 3 : Portugal, Grèce et Croatie, cette dernière publiée avec réserve |
+| Q3 : quelle part des écarts d'une année à l'autre (log de la surface) va avec la météo de la saison ? | [Q3, attribution à la météo](q3-attribution.md) | régression à effets fixes et modèle bayésien hiérarchique | `31eb92ec7227401cb036848ecf438a60` (fréquentiste), `e1b00cc4742b4bd58a6ff0825c8f7e7b` (bayésien), `9a6e2948b6e147c3b1f2fd46d8f6bc23` (robustesse) | environ 30 % de la variance interannuelle du log de la surface ; jours de danger et SPEI robustes ; pluie et température non distinguables de zéro |
 
-Les cartes lisent les tables de `data/lake/gold/model_out/` (locales, non versionnées)
-et les sorties gelées du spike (`notebooks/spike_q1/out/`). Les `run_id` cités sont ceux
-des tables au moment de la rédaction ; reconstruire une table produit un nouveau run.
+Les cartes lisent les tables de `data/lake/gold/model_out/` et les sorties gelées du
+spike (`notebooks/spike_q1/out/`), toutes deux versionnées dans le dépôt. Les `run_id`
+cités sont ceux des tables au moment de la rédaction ; reconstruire une table produit un
+nouveau run. Le suivi MLflow (`mlruns/`) reste hors du dépôt : les commandes qui le
+lisent ne tournent que là où les runs ont été produits.
 
 ## Figures
 

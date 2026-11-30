@@ -1,4 +1,4 @@
-# Carte de modèle : Q3, part de la météo dans la surface brûlée
+# Carte de modèle : Q3, météo et écarts de surface brûlée d'une année à l'autre
 
 Trois jeux de tables, tous issus des mêmes lignes :
 
@@ -12,25 +12,24 @@ Les trois runs datent du 2026-11-09 ; chaque ligne des tables porte le `run_id` 
 sa version.
 
 !!! abstract "En bref"
-    La météo de la saison explique environ 30 % de ce qui fait varier la surface
-    brûlée d'un pays d'une année à l'autre, mesuré sur le logarithme de la surface.
-    Deux effets tiennent dans toutes les variantes et dans les deux méthodes : dix
-    jours de danger élevé en plus vont avec une surface multipliée par 1,3 environ,
-    un printemps plus sec d'une unité de SPEI avec un facteur 1,75. La température
-    et la pluie ne se distinguent pas de zéro. **Limite principale : dix années par
-    pays, une attribution statistique et non causale, et des variables météo liées
-    entre elles.**
+    La météo de la saison va avec environ 30 % de la variance interannuelle du
+    logarithme de la surface brûlée d'un pays. Deux effets tiennent dans toutes les
+    variantes et dans les deux méthodes : dix jours de danger élevé en plus vont
+    avec une surface multipliée par 1,30 (x 1,35 par écart-type intra-pays ; valeurs
+    fréquentistes), un printemps plus sec d'une unité de SPEI avec un facteur 1,75.
+    La température et la pluie ne se distinguent pas de zéro. **Limite principale :
+    dix années par pays, une attribution statistique et non causale, et des
+    variables météo liées entre elles.**
 
 ## Question
 
-Quand un pays brûle beaucoup plus qu'une année ordinaire, quelle part de l'écart
-s'explique par la météo de la saison ? Et quelle surface aurait brûlé la même année
-avec la météo moyenne du pays ?
+Quelle part des écarts d'une année à l'autre (log de la surface) va avec la météo de
+la saison ? Et quelle surface aurait brûlé la même année avec la météo moyenne du
+pays ?
 
-Ce qui est estimé est plus étroit que la question : la part de la variance du
-**logarithme** de la surface d'un pays, d'une année à l'autre, que quatre variables
-météo expliquent. Ce n'est pas une part d'hectares, et un pays qui brûle peu compte
-autant qu'un pays qui brûle beaucoup.
+La grandeur estimée est la part de la variance interannuelle du **logarithme** de la
+surface d'un pays associée à quatre variables météo. Ce n'est pas une part d'hectares,
+et un pays qui brûle peu compte autant qu'un pays qui brûle beaucoup.
 
 La question porte sur les écarts d'un pays à lui-même d'une année sur l'autre.
 Elle ne compare pas les pays entre eux : un pays grand et boisé brûle plus qu'un
@@ -167,7 +166,7 @@ les pentes.
 
 ![Surface brûlée observée et ajustée de la météo, par année, 40 pays](../img/models/q3_observed_vs_adjusted.png)
 
-- **Validation hors échantillon, version fréquentiste.** Le run MLflow `72c0037d...`
+- **Validation hors échantillon, version fréquentiste.** Le run MLflow `31eb92ec...`
   enregistre un contrôle en laissant une année de côté (`leave_one_year_out_r2`) :
   on ajuste sur neuf années, on prédit la dixième, et on compare à la prédiction naïve
   « la moyenne du pays ». Erreur quadratique moyenne (RMSE, en unités de log de
@@ -185,8 +184,8 @@ pour 40 pays, et rien dans le modèle ne sépare la météo de ce qui l'accompag
 Concrètement :
 
 - **Variance non expliquée.** Les quatre variables expliquent environ 31 % de la
-  variabilité d'un pays d'une année sur l'autre (R² intra-pays 0,309, mesuré dans
-  l'échantillon ; 0,28 de l'erreur quadratique de la moyenne du pays est retiré hors
+  variance du log de la surface d'un pays d'une année sur l'autre (R² intra-pays 0,309,
+  mesuré dans l'échantillon ; 0,28 de l'erreur quadratique de la moyenne du pays est retiré hors
   échantillon). Les 70 % restants peuvent venir des départs de feu, de l'activité
   humaine, de la gestion ou d'autres facteurs ; le modèle ne les mesure pas. Seul ce
   R² intra-pays a un sens pour l'attribution. Le R² poolé avec les effets pays (environ
@@ -305,9 +304,23 @@ des surfaces brûlées plus grandes, avec la même intensité dans les deux
 méthodes et dans toutes les variantes. La température et la pluie ne se distinguent
 pas de zéro dans ces données.
 
+## Corrections après revue
+
+Une revue critique interne, le 2026-11-09, avant la version 2.0, a changé la lecture des
+résultats :
+
+- les variables sont standardisées par l'écart-type intra-pays et non plus par celui du
+  panel, qui mêlait les écarts entre pays aux écarts dans le temps : le multiplicateur
+  des jours de danger passe de x 3,06 à x 1,35, celui de la température de x 2,76 à
+  x 1,12 (voir Limites) ;
+- les deux méthodes reçoivent exactement les mêmes lignes, 356 observations et 40 pays
+  (voir Données).
+
 ## Reproduire
 
-Depuis la racine du dépôt (tables locales dans `data/lake/gold/model_out/`).
+Depuis la racine du dépôt (tables versionnées dans `data/lake/gold/model_out/`). Le
+contrôle hors échantillon et les diagnostics du run bayésien lisent `mlruns/`, hors du
+dépôt.
 
 Tableau des coefficients, comparaison fréquentiste et bayésienne, `P(>0)`, multiplicateurs,
 effets par unité, `robust`, R-hat :
