@@ -27,22 +27,8 @@ powerbi/**/cache.abf
 # Render captures: regenerable, and they include the Desktop window chrome
 powerbi/.render/
 
-# Report-generation tooling: kept private, deliberately. This is the personal
-# compiler/lint/render pipeline that builds powerbi/WildfireEU.Report from
-# YAML specs. Only the two folders it produces (WildfireEU.Report,
-# WildfireEU.SemanticModel) and the .pbip are published; the machinery that
-# builds them is not shared or documented publicly.
-powerbi/scripts/
-powerbi/specs/
-docs/powerbi-spec.md
-docs/specs/
-
 # Private working notes
 docs/internal/
-
-# Personal publishing tooling: not part of the ETL pipeline or the Power BI
-# project, stays local.
-scripts/build_carousel.py
 
 # Build artefacts: regenerable locally.
 dist/
