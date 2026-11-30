@@ -1,0 +1,9 @@
+quantity,year,n,min,p1,p10,p50,p90,p99,max
+lastupdate_minus_firedate_days,2016,1331,1852,1857,1919,1995,2046,2134.4,2180
+lastupdate_minus_firedate_days,2017,3114,1488,1535,1566.3,1637,1743,1807,2102
+lastupdate_minus_firedate_days,2018,1212,1122,1129,1199,1284,1389,1447.89,1485
+lastupdate_minus_firedate_days,2019,3864,792,829,871,989,1105,1152,1479
+lastupdate_minus_firedate_days,2020,6773,394,425,472,544,701,748,1108
+lastupdate_minus_firedate_days,2021,7317,26,29,112.6,198,329,375,1294
+lastupdate_minus_firedate_days,2022,13157,-24,1,2,9,60,341,767
+lastupdate_minus_firedate_days,2023,9372,0,1,2,6,22,312.29,643

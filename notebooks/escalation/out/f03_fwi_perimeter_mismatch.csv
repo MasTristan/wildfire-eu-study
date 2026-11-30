@@ -1,0 +1,2 @@
+quantity,n,min,p1,p10,p50,p90,p99,max,share_diff_over_5,share_danger_class_differs
+max_abs_fwi_difference_centroid_cell_vs_perimeter_cells,18907,0,0,0,0,0,14.6059,65.2148,0.0298831,0.0296716

@@ -1,0 +1,11 @@
+table,status,n
+fact_fireevent,cible,1
+fact_fireevent,identifiant,2
+fact_fireevent,interdit,7
+fact_fireevent,sous condition,2
+perimetres EFFIS,cible,1
+perimetres EFFIS,identifiant,1
+perimetres EFFIS,interdit,16
+perimetres EFFIS,sous condition,2
+variable derivee,interdit,3
+variable derivee,sous condition,1
