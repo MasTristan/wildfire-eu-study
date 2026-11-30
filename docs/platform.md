@@ -1,8 +1,10 @@
 # Plateforme : lake, orchestration, gold en SQL
 
 État au 2026-11-10 : la chaîne est matérialisée de bout en bout sur les données
-réelles. La gold reproduit la v1 valeur pour valeur (test de parité), le rapport
-Power BI la lit, et trois modèles écrivent leurs sorties à côté. Ce qui n'est
+réelles. La gold reproduit la v1 valeur pour valeur (test de parité) ; « v1 »
+désigne la première version du projet, un rapport Power BI descriptif sur une
+chaîne pandas, gelée au tag `v1.0`. Le rapport Power BI lit la gold, et trois
+modèles écrivent leurs sorties à côté. Ce qui n'est
 pas matérialisé est dit comme tel : le feature store Europe et le modèle
 d'occurrence à l'échelle de l'Europe, abandonnés après le verdict du spike
 ([ADR 0009](adr/0009-q1-scope-after-reduced-go.md)). Leur code reste dans le
@@ -139,7 +141,7 @@ appels uniques : leurs sources ne se découpent pas.
 | Module | Question | Ce qu'il produit | Vérifié par |
 |---|---|---|---|
 | `extremes.py` | Q2, queue des tailles de feux | épisodes de feux de plus de 500 ha (feux à 3 jours ou moins fusionnés), ajustement Pareto généralisé par pays, niveaux de retour à 2, 5, 10, 20 ans avec intervalles par bootstrap d'années entières, publiés seulement si la forme est sous 1 et jusqu'à deux fois la durée observée, périmètre UE avec au moins 8 années complètes et 30 épisodes, niveaux empiriques en regard, table de stabilité du seuil, test d'adéquation d'Anderson-Darling par bootstrap paramétrique | épisodes formés comme attendu, paramètres connus retrouvés sur un échantillon simulé, règles de périmètre et de publication, test d'adéquation qui accepte un échantillon de la loi et rejette un échantillon bimodal |
-| `attribution.py` | Q3, part de la météo dans la variabilité annuelle | panel pays x année, variables en écart-type intra-pays et par unité physique, effets fixes pays, erreurs groupées par pays, composante météo et surface ajustée par pays et année, R² intra-pays, gain hors échantillon (leave-one-year-out), table de robustesse et colonne `robust` | écart-type intra-pays et pente par unité retrouvés sur un panel simulé, règle `robust`, années à saison incomplète exclues et non imputées |
+| `attribution.py` | Q3, variance interannuelle du log de la surface associée à la météo | panel pays x année, variables en écart-type intra-pays et par unité physique, effets fixes pays, erreurs groupées par pays, composante météo et surface ajustée par pays et année, R² intra-pays, gain hors échantillon (leave-one-year-out), table de robustesse et colonne `robust` | écart-type intra-pays et pente par unité retrouvés sur un panel simulé, règle `robust`, années à saison incomplète exclues et non imputées |
 | `attribution_bayes.py` | Q3, version bayésienne hiérarchique (PyMC) | même panel, intercepts et pentes partiellement mis en commun entre pays (pentes non centrées), a priori faiblement informatifs, coefficients a posteriori (moyenne, intervalle HDI à 95 %) en regard des coefficients fréquentistes, R² bayésien de la météo par pays, diagnostics (R-hat, ESS, divergences) | pente connue retrouvée sur un jeu simulé, schéma des tables, règle d'acceptation du sampler |
 | `spike_results.py` | Q1, restitution du spike | remet en forme les sorties gelées de `notebooks/spike_q1/out` en tables `q1_*`, journalisées dans un run MLflow, sans rien recalculer | tables égales aux fichiers gelés |
 | `ignition.py` | Q1 à l'échelle de l'Europe | cinq modèles en escalier sur le feature store, non exécuté (GO réduit) | fixtures synthétiques |

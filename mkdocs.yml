@@ -29,7 +29,6 @@ nav:
   - Plateforme: platform.md
   - Modèle de données: data-model.md
   - Sources: sources.md
-  - Conception du rapport: dashboard-spec.md
   - Modèles:
       - Cartes de modèle: models/index.md
       - Q1 occurrence (spike): models/q1-ignition-spike.md
@@ -50,3 +49,4 @@ nav:
   - Procédures:
       - Matérialisation v2: runbooks/materialise-v2.md
       - Spike Q1: runbooks/spike-q1.md
+  - "Annexe v1 : conception du rapport": dashboard-spec.md
