@@ -18,7 +18,7 @@ test:            ## pytest; data-dependent tests skip when parquets are absent
 docs:            ## build the site, failing on any broken link or missing page
 	uv run mkdocs build --strict
 
-check: lint type test docs  ## what CI runs
+check: lint type dbt-parse test docs  ## what CI runs
 
 fetch-data:      ## download the published star schema and parity reference of the release
 	uv run python scripts/fetch_release_data.py
