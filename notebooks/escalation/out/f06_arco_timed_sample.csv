@@ -1,0 +1,2 @@
+measured_on,sample_day,fires_that_day,hours,variables,chunks,workers,mb_downloaded,seconds,mb_per_second,seconds_per_chunk,values_extracted,non_finite_values
+2026-11-30,2021-08-02,48,8,5,40,8,105.592,3.95793,26.6786,0.0989483,1920,0
