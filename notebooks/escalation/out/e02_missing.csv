@@ -1,0 +1,17 @@
+variable,missing_2018_2023,share_2018_2023,missing_2024_2025,share_2024_2025
+elev_mean,0,0,0,0
+elev_std,0,0,0,0
+slope_mean,0,0,0,0
+pop_sum,0,0,0,0
+road_density,0,0,0,0
+lc_broadleaf,1552,0.102809,1076,0.157933
+lc_conifer,1552,0.102809,1076,0.157933
+lc_mixed,1552,0.102809,1076,0.157933
+lc_shrub_sclero,1552,0.102809,1076,0.157933
+lc_transitional,1552,0.102809,1076,0.157933
+lc_grass,1552,0.102809,1076,0.157933
+lc_agri,1552,0.102809,1076,0.157933
+lc_artificial,1552,0.102809,1076,0.157933
+lc_other,1552,0.102809,1076,0.157933
+lc_vintage,0,0,0,0
+pop_epoch,0,0,0,0
