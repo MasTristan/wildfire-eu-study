@@ -87,8 +87,24 @@ présentes.
 make dbt-parse     # manifeste dbt, nécessaire aux assets Dagster hors `dagster dev`
 make dbt-build     # gold/star depuis la silver, avec les tests dbt
 make dagster-dev   # interface Dagster sur localhost:3000
-make check         # ruff, mypy, pytest (dont dbt build sur données synthétiques)
+make check         # les contrôles de la CI, détaillés ci-dessous
 ```
+
+`make check` enchaîne les contrôles de la CI (`.github/workflows/ci.yml`), sans
+données locales, et s'arrête au premier échec :
+
+| Cible | Commande (via `uv`) | Ce qui est vérifié |
+|---|---|---|
+| `lint` | `ruff check .` | tout le dépôt, notebooks compris, hors `powerbi/` et `data/` ; aucune correction automatique |
+| `type` | `mypy` | `src/`, `tests/` et `scripts/` ; `notebooks/` (archive du spike) est exclu |
+| `dbt-parse` | `dbt parse`, depuis `dbt/` | le projet dbt (Jinja, `ref`, `source`, YAML), sans exécuter le SQL |
+| `test` | `pytest` | les tests qui demandent des données absentes sont sautés ; la suite comprend `dbt build` sur une silver synthétique et la cohérence des pages du rapport Power BI (`pageOrder` contre les dossiers de pages) |
+| `docs` | `mkdocs build --strict` | le site : un lien cassé ou une page manquante fait échouer |
+| `export-requirements` | `uv export`, puis `git diff --exit-code requirements.txt` | `requirements.txt` : échec si l'export depuis `uv.lock` le modifie |
+
+La CI installe d'abord l'environnement avec `uv sync --locked`, qui échoue si
+`uv.lock` ne correspond plus à `pyproject.toml` ; `make check` ne fait pas ce
+contrôle.
 
 ## Feature store (`gold/features`)
 
