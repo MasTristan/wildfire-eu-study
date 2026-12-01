@@ -1,56 +1,55 @@
 # wildfire-eu-study
 
-Les feux de végétation en Europe, de la donnée publique brute au rapport :
-une plateforme de données (Dagster, dbt sur DuckDB, MLflow), un rapport
-Power BI de 13 pages, et trois modèles statistiques publiés avec leurs
-limites.
+[![CI](https://github.com/MasTristan/wildfire-eu-study/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MasTristan/wildfire-eu-study/actions/workflows/ci.yml)
+[![Docs](https://github.com/MasTristan/wildfire-eu-study/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/MasTristan/wildfire-eu-study/actions/workflows/docs.yml)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Le projet répond à deux sortes de questions, et ne les mélange pas.
+Les feux de végétation en Europe, de la donnée publique brute à un rapport
+Power BI de 13 pages et à trois modèles publiés avec leurs limites.
 
-- **Ce qui s'est passé** : où l'Europe brûle, quand dans l'année, quels feux
-  comptent réellement, ce que faisait la météo au même moment. Dix pages
-  descriptives, où chaque chiffre est une agrégation d'une source publique
-  citée sur la page.
-- **Ce qu'on peut en inférer** : trois modèles, chacun avec une question
-  écrite avant le calcul, une validation, et une carte de modèle qui donne
-  les limites avant les résultats.
+La v1 était un rapport descriptif (où l'Europe brûle, quand, quels feux
+comptent) ; la v2 pose ce que la v1 ne pouvait pas dire (peut-on localiser les
+débuts de feu, quelle taille ont les feux rares, quelle part des écarts d'une
+année à l'autre va avec la météo), sur une plateforme Dagster, dbt sur DuckDB
+et MLflow. Le rapport Power BI est en anglais, la documentation en français.
 
 ![Page « Scale » : 11,3 millions d'hectares brûlés en Europe de 2016 à juillet 2026](docs/img/report-scale.png)
+
+## Ce que j'ai trouvé
+
+| Question | Réponse courte | Ce qu'il ne faut pas en conclure |
+|---|---|---|
+| **Q1.** Un modèle qui voit plus que l'indice météo localise-t-il mieux les débuts de feu ? ([carte](docs/models/q1-ignition-spike.md)) | **Le critère écrit avant l'entraînement n'est pas atteint** : gain de Brier de 7,9 % en 2022 pour 10 % exigés (13,0 % en 2023, mais il fallait les deux années). À l'échelle maille x jour, la classe de danger officielle localise à peine mieux que le hasard. Le gain du modèle vient du lieu et de l'activité récente, pas de la météo : ajouter ERA5 et la sécheresse n'améliore le Brier que de 1,6 % et 0,6 %. | Ce n'est pas une prévision opérationnelle : le modèle apprend surtout la persistance, sur des périmètres connus avec retard. Espagne, Portugal et Grèce, 2019 à 2023 seulement. |
+| **Q2.** Quelle taille ont les feux rares ? ([carte](docs/models/q2-tail-risk.md)) | **Niveaux de retour à 10 et 20 ans publiés pour 6 des 8 pays de l'UE étudiés**, avec leurs intervalles. La queue ajustée est lourde dans les 8, mais pour la Bulgarie, la Croatie et la Roumanie l'intervalle ne la distingue pas d'une exponentielle. La loi est rejetée par le test d'adéquation pour 3 pays : Portugal, Grèce et Croatie (p = 0,030). | **Pas de niveau de retour pour le Portugal ni la Grèce** : forme au-dessus de 1 et loi rejetée, un chiffre serait une extrapolation sans appui. La Croatie reste publiée, la règle de publication (forme sous 1) ayant été fixée avant le test : à lire avec cette réserve. Dix ans de registre, forme sensible au seuil, intervalles larges. |
+| **Q3.** Quelle part des écarts d'une année à l'autre (log de la surface) va avec la météo de la saison ? ([carte](docs/models/q3-attribution.md)) | **Environ 30 % de la variance interannuelle du log de la surface d'un pays.** Deux effets tiennent dans toutes les variantes : le déficit hydrique de printemps et les jours de danger élevé, dont 10 de plus vont avec une surface x 1,30 (x 1,35 par écart-type intra-pays ; version fréquentiste). | **Température et pluie sont indiscernables de zéro** une fois les jours de danger pris en compte. Attribution statistique, pas causale, et pas une part d'hectares. |
+
+Une revue critique interne, menée avant la version 2.0, a changé des
+résultats : le multiplicateur des jours de danger de Q3 est passé de x 3,06 à
+x 1,35, le niveau à 10 ans du Portugal (286 596 ha, 4,2 fois le plus gros feu
+observé) n'est plus publié, et Q2 est passé de 20 pays estimés à 8 publiés. Le
+détail est dans la section « Corrections après revue » des cartes
+[Q2](docs/models/q2-tail-risk.md) et [Q3](docs/models/q3-attribution.md).
+
+| Queue des tailles de feu | Attribution à la météo | Validation du modèle d'occurrence |
+|---|---|---|
+| ![Page « Tail risk »](docs/img/report-tail-risk.png) | ![Page « Attribution »](docs/img/report-attribution.png) | ![Page « Validation »](docs/img/report-validation.png) |
 
 | Où l'Europe brûle | La France, à la commune et à la cause |
 |---|---|
 | ![Page « Where »](docs/img/report-where.png) | ![Page « France »](docs/img/report-france.png) |
-
-## Ce que les modèles disent, et ce qu'ils ne disent pas
-
-| Question | Réponse courte | Ce qu'il ne faut pas en conclure |
-|---|---|---|
-| **Q1.** Un modèle qui voit plus que l'indice météo prédit-il mieux les départs de feu ? ([carte](docs/models/q1-ignition-spike.md)) | Le critère écrit avant l'entraînement n'est pas atteint : gain de Brier de 7,9 % en 2022 pour un seuil de 10 %. À l'échelle maille x jour, la classe de danger officielle localise à peine mieux que le hasard ; le gain du modèle vient du lieu et de l'activité récente, très peu de la météo. | Ce n'est pas une prévision opérationnelle : le modèle apprend la persistance sur des périmètres connus avec retard. Périmètre limité à l'Espagne, au Portugal et à la Grèce, 2019 à 2023. |
-| **Q2.** Quelle taille ont les feux rares ? ([carte](docs/models/q2-tail-risk.md)) | Les tailles de feu ont une queue lourde dans les 8 pays de l'UE étudiés. Un niveau de retour à 10 et 20 ans est publié pour 6 d'entre eux, avec son intervalle. | Pas de chiffre pour le Portugal ni la Grèce : la loi ajustée y est rejetée par le test d'adéquation, un niveau de retour serait une extrapolation sans appui. Dix ans de registre, forme sensible au seuil, intervalles larges. |
-| **Q3.** Quelle part de la surface brûlée la météo explique-t-elle ? ([carte](docs/models/q3-attribution.md)) | Environ 30 % de la variabilité d'un pays d'une année à l'autre. Deux effets tiennent dans toutes les variantes : les jours de danger élevé (x 1,35 par écart-type intra-pays) et le déficit hydrique de printemps. | Attribution statistique, pas causale. La température et la pluie ne se distinguent pas de zéro une fois les jours de danger pris en compte. |
-
-Ces résultats ont été durcis par une revue adversariale interne, menée
-avant publication : elle a fait retirer un titre que les données ne
-soutenaient pas, corriger un effet surestimé d'un facteur deux, et réduire le
-périmètre de Q2 de 20 pays à 8. Les cartes de modèle disent ce qui a changé.
-
-| Queue des tailles de feu | Part de la météo | Validation du modèle d'occurrence |
-|---|---|---|
-| ![Page « Tail risk »](docs/img/report-tail-risk.png) | ![Page « Attribution »](docs/img/report-attribution.png) | ![Page « Validation »](docs/img/report-validation.png) |
 
 Les treize pages du rapport sont visibles sans Power BI dans
 [docs/report.md](docs/report.md).
 
 ## Les règles du projet
 
-- **La couche descriptive ne contient aucun modèle.** Un chiffre factuel ne
-  sort jamais d'un modèle, et une sortie de modèle n'est jamais présentée
-  comme un fait : les pages de modèles sont séparées et nommées comme telles.
+- **La couche descriptive ne contient aucun modèle.** Dix pages factuelles, où
+  chaque chiffre agrège une source citée ; les trois pages de modèles sont
+  séparées et nommées comme telles.
 - **Un critère s'écrit avant le calcul.** Le seuil de Q1, les analyses
   exploratoires et la règle qui dit qu'un effet de Q3 est robuste ont été
-  commités avant d'être exécutés. Un critère non atteint est publié comme
-  non atteint.
-- **Une donnée absente reste nulle.** Jamais de zéro de remplissage, jamais
+  commités avant d'être exécutés. Un critère non atteint est publié comme tel.
+- **Une donnée absente reste nulle.** Jamais de zéro de remplissage ni
   d'interpolation. `precip_anomaly` est nulle en climat aride parce qu'un
   écart en pourcentage à une normale quasi nulle est un artefact de division.
 - **Deux sources qui divergent sont montrées toutes les deux.** BDIFF compte
@@ -85,8 +84,8 @@ de faits à grains distincts, des dimensions conformes, des relations 1 vers
 plusieurs à filtre simple uniquement.
 
 - [docs/platform.md](docs/platform.md) : couches, assets, dbt, modèles.
-- [ARCHITECTURE.md](ARCHITECTURE.md) : les frontières entre couches et
-  pourquoi elles sont là.
+- [ARCHITECTURE.md](ARCHITECTURE.md) : les frontières entre couches et leur
+  raison d'être.
 - [docs/adr/](docs/adr/README.md) : dix décisions d'architecture, avec les
   alternatives écartées.
 - [docs/models/](docs/models/index.md) : les cartes de modèle.
@@ -106,7 +105,7 @@ plusieurs à filtre simple uniquement.
 | Modèles Q1 (spike), Q2, Q3 | matérialisés, tracés dans MLflow, une carte chacun |
 | Feature store maille x jour à l'échelle de l'Europe | code et tests présents, **non matérialisé** : abandonné avec l'extension de Q1 ([ADR 0009](docs/adr/0009-q1-scope-after-reduced-go.md)) |
 | Prévision quotidienne | **abandonnée** : elle était conditionnée à un critère Q1 atteint |
-| Distribution des données | sorties de modèles dans le dépôt, schéma en étoile en asset de la release `v2.0` ; données brutes **non distribuées** (remote DVC déclaré, aucun stockage configuré) : les reconstruire demande les comptes ci-dessous |
+| Distribution des données | sorties de modèles dans le dépôt, schéma en étoile en asset de la release `v2.0` ; données brutes **non distribuées** : les reconstruire demande les comptes cités plus bas |
 | Site de documentation | publié sur [mastristan.github.io/wildfire-eu-study](https://mastristan.github.io/wildfire-eu-study/), reconstruit à chaque changement de `docs/` sur `main` |
 
 ## Démarrage
@@ -122,9 +121,9 @@ make check       # ruff, mypy, pytest, construction stricte du site
 Les tests passent sans réseau et sans données brutes : ceux qui ont besoin
 du schéma en étoile se sautent. Les sorties des trois modèles sont commitées
 (`data/lake/gold/model_out/`, moins de 300 Ko, et `notebooks/spike_q1/out/`) :
-chaque chiffre d'une carte de modèle se retrouve sur un clone neuf avec la
-commande de sa section « Reproduire », et la CI vérifie que cartes, tables et
-rapport disent la même chose.
+les commandes « Reproduire » des cartes les relisent sur un clone neuf, sauf
+celles qui demandent le schéma en étoile ou le suivi MLflow local (non
+distribué). La CI vérifie que chaque carte cite le run de ses tables.
 
 Pour ouvrir le rapport ou faire tourner les tests de données sans rien
 reconstruire, le schéma en étoile est publié avec la release `v2.0` (5 Mo) :
@@ -137,42 +136,24 @@ uv run pytest -q tests/test_gold_parity.py tests/test_powerbi_model.py
 Le script télécharge aussi la référence de parité de la v1 et refuse un
 fichier dont l'empreinte ne correspond pas au manifeste commité.
 
-Reconstruire depuis les sources demande deux comptes gratuits et du temps de
-téléchargement. La procédure complète, avec le résultat attendu à chaque
-étape, est dans [docs/runbooks/materialise-v2.md](docs/runbooks/materialise-v2.md).
-En bref :
+Dans Power BI Desktop, un seul chemin est à régler : le paramètre `DataFolder`
+(`powerbi/WildfireEU.SemanticModel/definition/expressions.tmdl`, ou Accueil >
+Transformer les données > Gérer les paramètres), à pointer sur le dossier
+`data\lake\gold\star`. Les pages de modèles lisent le dossier voisin
+`gold\model_out`. Le fichier contient alors un chemin personnel : ne pas le
+commiter.
+
+Reconstruire depuis les sources demande du temps de téléchargement et deux
+comptes gratuits : **NASA FIRMS** (MAP_KEY, dans `.env`) et **ECMWF** (un seul
+Personal Access Token pour le CDS et l'EWDS, licences des jeux de données à
+accepter une fois en ligne). EFFIS, GWIS, EDO et BDIFF sont ouverts, sans clé.
+La procédure complète, avec le résultat attendu à chaque étape, est dans
+[docs/runbooks/materialise-v2.md](docs/runbooks/materialise-v2.md). En bref :
 
 ```bash
 make dbt-build       # gold/star depuis la silver, avec les tests dbt
 make dagster-dev     # interface Dagster sur localhost:3000
 ```
-
-## Ouvrir le rapport : un seul chemin à régler
-
-Power Query n'a pas de notion fiable de « le dossier de ce projet ». Le
-chemin des tables est donc un paramètre, déclaré une seule fois dans
-`powerbi/WildfireEU.SemanticModel/definition/expressions.tmdl` :
-
-```
-expression DataFolder = "C:\...\wildfire-eu-study\data\lake\gold\star"
-```
-
-Modifiez cette ligne, ou passez par Accueil > Transformer les données > Gérer
-les paramètres dans Desktop. Les tables des pages de modèles se lisent dans le
-dossier voisin `gold\model_out`, dérivé du même paramètre. Ce fichier contient
-alors un chemin personnel : ne pas le commiter.
-
-## Comptes
-
-Deux comptes gratuits, aucune licence payante :
-
-- **NASA FIRMS** : MAP_KEY gratuite, dans `.env`.
-- **ECMWF** : un seul Personal Access Token authentifie le CDS
-  (`cds.climate.copernicus.eu`) et l'EWDS (`ewds.climate.copernicus.eu`).
-  Seule l'URL de base change, `src/config.py` expose `cds_client("cds"|"ewds")`.
-  Les licences des jeux de données s'acceptent une fois en ligne.
-
-EFFIS, GWIS, EDO, BDIFF : ouverts, sans clé.
 
 ## Un piège qui a coûté un pays
 

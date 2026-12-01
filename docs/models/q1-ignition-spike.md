@@ -25,8 +25,8 @@ Pas d'extension à l'Europe ([ADR 0009](../adr/0009-q1-scope-after-reduced-go.md
 ## Question
 
 Un modèle qui voit plus que les composantes de l'indice météo d'incendie (FWI)
-prédit-il mieux les jours où un feu démarre que ces composantes seules ? L'unité est
-une cellule de 0,25 degré (environ 25 km) un jour donné.
+localise-t-il mieux les débuts de feu (quelle cellule, quel jour) que ces composantes
+seules ? L'unité est une cellule de 0,25 degré (environ 25 km) un jour donné.
 
 ## Données
 

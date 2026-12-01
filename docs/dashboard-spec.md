@@ -1,4 +1,4 @@
-# Conception du rapport
+# Annexe v1 : conception du rapport
 
 Statut : note de conception de la v1, conservée pour ses principes. Elle décrit
 l'intention des dix pages descriptives : analytique exploratoire, factuel,
