@@ -1,7 +1,7 @@
 # Developer entry points. Everything runs through uv so the lockfile is the
 # single source of truth for versions (see pyproject.toml).
 
-.PHONY: sync lint type test docs check validate fetch-data figures freeze-v1 export-requirements dbt-parse dbt-build dagster-dev dvc-status
+.PHONY: sync lint type test docs check validate fetch-data figures freeze-v1 export-requirements dbt-parse dbt-build dagster-dev
 
 sync:            ## create or update the virtualenv from uv.lock
 	uv sync
@@ -47,10 +47,3 @@ dbt-build:       ## build the gold star schema from silver into data/lake/gold/s
 
 dagster-dev:     ## Dagster UI on http://localhost:3000, state under .dagster/
 	DAGSTER_HOME=$(CURDIR)/.dagster uv run dagster dev
-
-# DVC runs as an isolated uv tool, outside the project environment: its
-# dependency hydra-core pins antlr4 4.9, which breaks Dagster's asset selection.
-DVC = uvx --from "dvc[s3]==3.67.1" dvc
-
-dvc-status:      ## DVC cache vs remote (needs the remote credentials in .dvc/config.local)
-	$(DVC) status -c

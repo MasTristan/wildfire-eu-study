@@ -115,7 +115,10 @@ export pour qui préfère pip.
 
 ```bash
 uv sync          # ou : pip install -r requirements.txt
-make check       # ruff, mypy, pytest, construction stricte du site
+make check       # les contrôles de la CI, sans données locales : ruff (dépôt),
+                 # mypy (src, tests, scripts), dbt parse, pytest (dont la
+                 # cohérence des pages Power BI), site en mode strict,
+                 # requirements.txt à jour
 ```
 
 Les tests passent sans réseau et sans données brutes : ceux qui ont besoin
