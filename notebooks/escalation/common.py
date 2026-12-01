@@ -27,7 +27,7 @@ from src import lake  # noqa: E402
 os.environ.setdefault("OGR_GEOJSON_MAX_OBJ_SIZE", "0")
 
 OUT = Path(__file__).resolve().parent / "out"
-CACHE = ROOT / "data" / "interim" / "escalation"
+CACHE = Path(os.getenv("WILDFIRE_ESCALATION_CACHE") or ROOT / "data" / "interim" / "escalation")
 PERIMETER_DIR = lake.BRONZE / "effis_perimeters"
 FWI_DIR = lake.BRONZE / "cds_fwi"
 EVENTS = lake.GOLD_STAR / "fact_fireevent.parquet"
