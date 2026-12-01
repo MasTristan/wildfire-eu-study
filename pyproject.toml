@@ -78,5 +78,5 @@ code_location_name = "wildfire"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "notebooks/escalation"]  # the escalation scripts import each other by name
 addopts = "-q"
