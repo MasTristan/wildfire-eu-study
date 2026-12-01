@@ -105,7 +105,7 @@ plusieurs à filtre simple uniquement.
 | Modèles Q1 (spike), Q2, Q3 | matérialisés, tracés dans MLflow, une carte chacun |
 | Feature store maille x jour à l'échelle de l'Europe | code et tests présents, **non matérialisé** : abandonné avec l'extension de Q1 ([ADR 0009](docs/adr/0009-q1-scope-after-reduced-go.md)) |
 | Prévision quotidienne | **abandonnée** : elle était conditionnée à un critère Q1 atteint |
-| Distribution des données | sorties de modèles dans le dépôt, schéma en étoile en asset de la release `v2.0` ; données brutes **non distribuées** (remote DVC déclaré, aucun stockage configuré) : les reconstruire demande les comptes cités plus bas |
+| Distribution des données | sorties de modèles dans le dépôt, schéma en étoile en asset de la release `v2.0` ; données brutes **non distribuées** : les reconstruire demande les comptes cités plus bas |
 | Site de documentation | publié sur [mastristan.github.io/wildfire-eu-study](https://mastristan.github.io/wildfire-eu-study/), reconstruit à chaque changement de `docs/` sur `main` |
 
 ## Démarrage
