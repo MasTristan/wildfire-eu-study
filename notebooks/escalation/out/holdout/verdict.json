@@ -1,0 +1,12 @@
+{
+ "met": false,
+ "headline": "critère non atteint (conditions manquées : 1, 3) : gain positif sous la barre",
+ "conditions": {
+  "1": false,
+  "2": true,
+  "3": false,
+  "4": true
+ },
+ "modality": "gain positif sous la barre",
+ "mentions": []
+}
