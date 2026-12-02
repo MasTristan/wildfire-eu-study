@@ -217,12 +217,96 @@ Valeurs demandées : 710 ; remplies : 710 ; distance la plus grande entre le cen
 - C3 : millésime d'occupation du sol strictement avant l'année du feu et époque de population non postérieure : vérifiés sur la table statique.
 - C4 : bijection de `fire_id` entre la table statique et les 21 909 feux : vérifiée.
 
-## 7. Météo [TODO]
+## 7. Météo, FWI et SPEI-3 livrés
 
-`weather_daily.parquet` n'est pas livré : les contrôles suivants restent à faire, et aucun modèle ne doit toucher la cible réelle avant. Relancer cette commande après la livraison les remplit.
+C2 (date = J + décalage), C3 (SPEI-3) et C4 (bijection) vérifiés. FWI après substitution : 710 valeurs remplies sur 710 manquantes.
 
-- manquants par colonne météo, FWI et SPEI-3 livrés, J-7 à J+2, 2018-2023 et 2024-2025 ;
-- colonnes obligatoires présentes, colonnes absentes ou manquantes sur plus de 20 %, variante PP ;
-- C2 (date = J + décalage) et C3 (SPEI-3 livré égal à la décade close avant J) ;
-- C4 : bijection de `fire_id` de la table météo ;
-- puis `m09_pretraining.py manifest` (empreintes SHA-256, C8).
+| colonne | manquants 2018-2023 | part 2018-2023 | manquants 2024-2025 | part 2024-2025 | plus de 20 % | écart > 5 points |
+|---|---|---|---|---|---|---|
+| tmax_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jm7 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jm6 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jm5 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jm4 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jm3 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jm2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jm1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_j0 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jp1 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmax_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| tmean_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| rh_min_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_mean_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| wind10_max_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| gust_max_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| precip_sum_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| fwi_jp2 | 0 | 0.0000 | 0 | 0.0000 | non | non |
+| spei3 | 36 | 0.0024 | 33 | 0.0048 | non | non |
+
+Colonnes absentes : aucune.
+
+Variante PP : possible.
+
+Colonnes par modèle (C1) : full 80, full_j1 72, full_ns 67, full_pp 96, b2 3, b2_j1 3, b2_pp 5, b4 4, b4_j1 4, b4_pp 6, b5 66.
