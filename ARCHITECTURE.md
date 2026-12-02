@@ -101,7 +101,8 @@ pages.
 
 - **Chaque table publiée porte le `run_id` MLflow du run qui l'a écrite.**
 - **Une règle de décision s'écrit avant le calcul** : critère du spike Q1,
-  analyses exploratoires, règle `robust` de Q3.
+  analyses exploratoires, règle `robust` de Q3, protocole et critère de Q4
+  (`notebooks/escalation/PROTOCOL.md`).
 - **Un résultat que le modèle ne soutient pas n'est pas publié** : pas de
   niveau de retour quand la forme de la queue atteint 1, pas d'effet annoncé
   quand l'intervalle contient zéro.

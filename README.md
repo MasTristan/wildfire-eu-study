@@ -5,12 +5,12 @@
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 Les feux de végétation en Europe, de la donnée publique brute à un rapport
-Power BI de 13 pages et à trois modèles publiés avec leurs limites.
+Power BI de 13 pages et à quatre modèles publiés avec leurs limites.
 
 La v1 était un rapport descriptif (où l'Europe brûle, quand, quels feux
 comptent) ; la v2 pose ce que la v1 ne pouvait pas dire (peut-on localiser les
 débuts de feu, quelle taille ont les feux rares, quelle part des écarts d'une
-année à l'autre va avec la météo), sur une plateforme Dagster, dbt sur DuckDB
+année à l'autre va avec la météo, un feu de 30 ha atteindra-t-il 500 ha), sur une plateforme Dagster, dbt sur DuckDB
 et MLflow. Le rapport Power BI est en anglais, la documentation en français.
 
 ![Page « Scale » : 11,3 millions d'hectares brûlés en Europe de 2016 à juillet 2026](docs/img/report-scale.png)
@@ -22,6 +22,7 @@ et MLflow. Le rapport Power BI est en anglais, la documentation en français.
 | **Q1.** Un modèle qui voit plus que l'indice météo localise-t-il mieux les débuts de feu ? ([carte](docs/models/q1-ignition-spike.md)) | **Le critère écrit avant l'entraînement n'est pas atteint** : gain de Brier de 7,9 % en 2022 pour 10 % exigés (13,0 % en 2023, mais il fallait les deux années). À l'échelle maille x jour, la classe de danger officielle localise à peine mieux que le hasard. Le gain du modèle vient du lieu et de l'activité récente, pas de la météo : ajouter ERA5 et la sécheresse n'améliore le Brier que de 1,6 % et 0,6 %. | Ce n'est pas une prévision opérationnelle : le modèle apprend surtout la persistance, sur des périmètres connus avec retard. Espagne, Portugal et Grèce, 2019 à 2023 seulement. |
 | **Q2.** Quelle taille ont les feux rares ? ([carte](docs/models/q2-tail-risk.md)) | **Niveaux de retour à 10 et 20 ans publiés pour 6 des 8 pays de l'UE étudiés**, avec leurs intervalles. La queue ajustée est lourde dans les 8, mais pour la Bulgarie, la Croatie et la Roumanie l'intervalle ne la distingue pas d'une exponentielle. La loi est rejetée par le test d'adéquation pour 3 pays : Portugal, Grèce et Croatie (p = 0,030). | **Pas de niveau de retour pour le Portugal ni la Grèce** : forme au-dessus de 1 et loi rejetée, un chiffre serait une extrapolation sans appui. La Croatie reste publiée, la règle de publication (forme sous 1) ayant été fixée avant le test : à lire avec cette réserve. Dix ans de registre, forme sensible au seuil, intervalles larges. |
 | **Q3.** Quelle part des écarts d'une année à l'autre (log de la surface) va avec la météo de la saison ? ([carte](docs/models/q3-attribution.md)) | **Environ 30 % de la variance interannuelle du log de la surface d'un pays.** Deux effets tiennent dans toutes les variantes : le déficit hydrique de printemps et les jours de danger élevé, dont 10 de plus vont avec une surface x 1,30 (x 1,35 par écart-type intra-pays ; version fréquentiste). | **Température et pluie sont indiscernables de zéro** une fois les jours de danger pris en compte. Attribution statistique, pas causale, et pas une part d'hectares. |
+| **Q4.** Parmi les feux qui ont atteint 30 ha, peut-on prédire ceux qui atteindront 500 ha mieux que la meilleure référence simple ? ([carte](docs/models/q4-escalation.md)) | **Critère non atteint (conditions manquées : 1, 3) : gain positif sous la barre.** Sur 2024-2025, le modèle bat la meilleure référence de 2,5 % de Brier (G = 0,0246, intervalle de 0,0106 à 0,0383) pour 5 % exigés, et 0,0076 en 2024 pour 2 % exigés chaque année. Sans les variables locales tirées du centroïde du périmètre final, le gain disparaît (G = -0,0201). | Question conditionnelle (30 ha déjà atteints) et rétrospective (météo réanalysée du jour J, position du périmètre final) : pas une prévision. Deux années de test. En développement sur 2022-2023, G valait 0,0555 : ce n'est pas le verdict. |
 
 Une revue critique interne, menée avant la version 2.0, a changé des
 résultats : le multiplicateur des jours de danger de Q3 est passé de x 3,06 à
@@ -103,6 +104,7 @@ plusieurs à filtre simple uniquement.
 | Parité avec la v1 | la gold reproduit la v1 valeur pour valeur, vérifié par `tests/test_gold_parity.py` ; deux écarts volontaires, documentés dans `docs/data-model.md` |
 | Rapport Power BI | 13 pages, ouvertes et vérifiées dans Power BI Desktop |
 | Modèles Q1 (spike), Q2, Q3 | matérialisés, tracés dans MLflow, une carte chacun |
+| Modèle Q4 (escalade) | étude pré-enregistrée dans `notebooks/escalation/`, passage unique sur 2024-2025 fait, sorties commitées, une carte |
 | Feature store maille x jour à l'échelle de l'Europe | code et tests présents, **non matérialisé** : abandonné avec l'extension de Q1 ([ADR 0009](docs/adr/0009-q1-scope-after-reduced-go.md)) |
 | Prévision quotidienne | **abandonnée** : elle était conditionnée à un critère Q1 atteint |
 | Distribution des données | sorties de modèles dans le dépôt, schéma en étoile en asset de la release `v2.0` ; données brutes **non distribuées** : les reconstruire demande les comptes cités plus bas |
@@ -123,7 +125,7 @@ make check       # les contrôles de la CI, sans données locales : ruff (dépô
 
 Les tests passent sans réseau et sans données brutes : ceux qui ont besoin
 du schéma en étoile se sautent. Les sorties des trois modèles sont commitées
-(`data/lake/gold/model_out/`, moins de 300 Ko, et `notebooks/spike_q1/out/`) :
+(`data/lake/gold/model_out/`, moins de 300 Ko, et `notebooks/spike_q1/out/`), de même que celles de Q4 (`notebooks/escalation/out/`) :
 les commandes « Reproduire » des cartes les relisent sur un clone neuf, sauf
 celles qui demandent le schéma en étoile ou le suivi MLflow local (non
 distribué). La CI vérifie que chaque carte cite le run de ses tables.
