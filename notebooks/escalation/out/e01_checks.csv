@@ -1,0 +1,26 @@
+check,passed,detail
+columns,True,"fire_id,offset,date,tmax,tmean,rh_min,wind10_mean,wind10_max,gust_max,precip_sum,fwi,spei3"
+rows,True,"219090 rows, 21909 fires x 10"
+no_duplicate_key,True,fire_id x offset
+same_fires,True,21909 identifiers
+offsets,True,-7 to 2 for every fire
+dates,True,date = start date + offset
+ids_in_fact_fireevent,True,fire_event_key
+spei3_constant_per_fire,True,one value per fire
+bounds_tmax,True,"0 outside [-60.0, 60.0]"
+bounds_tmean,True,"0 outside [-60.0, 55.0]"
+bounds_rh_min,True,"0 outside [0.0, 100.0]"
+bounds_wind10_mean,True,"0 outside [0.0, 50.0]"
+bounds_wind10_max,True,"0 outside [0.0, 60.0]"
+bounds_gust_max,True,"0 outside [0.0, 100.0]"
+bounds_precip_sum,True,"0 outside [0.0, 600.0]"
+bounds_fwi,True,"0 outside [0.0, 250.0]"
+bounds_spei3,True,"0 outside [-5.0, 5.0]"
+tmean_le_tmax,True,0 rows with tmean above tmax
+wind_mean_le_max,True,0 rows with wind10_mean above wind10_max
+gust_mostly_ge_wind,True,share of rows with gust_max below wind10_max 7.76e-05
+weather_recomputed,True,"1250 rows of 25 cells, largest difference 8.71e-07"
+spei_recomputed,True,"24 fires, largest difference 0.00e+00, same missing True"
+weather_complete,True,0 missing weather values
+arco_temperature,True,"largest mean absolute difference 0.0004651 degC, limit 0.5"
+arco_wind,True,"largest relative mean absolute difference 7.435e-05, limit 0.1"
