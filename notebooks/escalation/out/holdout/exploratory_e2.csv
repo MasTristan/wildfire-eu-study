@@ -1,0 +1,7 @@
+data,with,without,skill_points,low,high,observed
+folds,full_pp,full,0.7016627279,0.2381668218,1.144648725,True
+folds,b2_pp,b2,0.2061679549,-0.1634429065,0.6054006972,False
+folds,b4_pp,b4,0.11504583,-0.2636478591,0.503724922,False
+evaluated years,full_pp,full,0.260655515,-0.2904058807,0.8506494199,False
+evaluated years,b2_pp,b2,-0.03430212384,-0.3557976529,0.3192157329,False
+evaluated years,b4_pp,b4,0.09212543534,-0.1948557271,0.3972358886,False
