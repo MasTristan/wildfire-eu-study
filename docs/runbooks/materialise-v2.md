@@ -19,7 +19,7 @@ make dbt-parse
 
 Attendu : pytest sans `failed` ; `dbt parse` termine par `Done` et crée
 `dbt/target/manifest.json`. Si `uv sync` échoue sur un paquet (dagster,
-mlflow, statsmodels, dvc), rapporter le message complet.
+mlflow, statsmodels), rapporter le message complet.
 
 ## 2. Gold par dbt sur la silver réelle
 
@@ -294,36 +294,7 @@ verte : rapporter immédiatement, revenir au chemin précédent.
 Commiter `expressions.tmdl` uniquement si le chemin ne contient pas de
 nom d'utilisateur ; sinon rapporter et ne pas commiter.
 
-## 9. DVC, remote gratuit
-
-> **Action du propriétaire.** Cette étape demande la création d'un compte de stockage et la saisie de ses clés, que seul le propriétaire peut faire. L'exécutant ne la tente pas : il exécute les autres étapes, puis rapporte cette étape comme « en attente du propriétaire ».
-
-1. Créer un bucket sur Cloudflare R2 ou Backblaze B2 (compte gratuit,
-   quota vérifié le jour même sur la page de tarification, à noter dans le
-   rapport). Nom du bucket : `wildfire-eu-study-lake`.
-2. Renseigner l'accès localement, jamais dans le dépôt :
-
-```powershell
-uvx --from "dvc[s3]==3.67.1" dvc remote modify --local storage endpointurl https://<endpoint-du-fournisseur>
-uvx --from "dvc[s3]==3.67.1" dvc remote modify --local storage access_key_id <clé>
-uvx --from "dvc[s3]==3.67.1" dvc remote modify --local storage secret_access_key <secret>
-```
-
-3. Suivre et pousser la gold. Les sorties de modèles (`data/lake/gold/model_out`, moins de 300 Ko) sont versionnées dans git, pas dans DVC :
-
-```powershell
-uvx --from "dvc[s3]==3.67.1" dvc add data/lake/gold/star
-uvx --from "dvc[s3]==3.67.1" dvc push
-git add data/lake/gold/*.dvc .dvc/config
-git commit -m "data: track gold star and model outputs with DVC"
-git push
-```
-
-Attendu : `dvc push` termine sans erreur et `dvc status -c` répond
-`Cache and remote 'storage' are in sync`. Le fichier `.dvc/config.local`
-reste hors git (déjà ignoré par DVC).
-
-## 10. Liste d'acceptation
+## 9. Liste d'acceptation
 
 Cocher chaque ligne dans le rapport final :
 
@@ -335,5 +306,4 @@ Cocher chaque ligne dans le rapport final :
 - [ ] Tables `tail_risk_*`, `attribution_*` et `q1_*` présentes avec `run_id`, `tests/test_published_claims.py` vert.
 - [ ] MLflow : cinq expériences, captures.
 - [ ] Power BI actualisé sur `gold/star`, chiffres inchangés.
-- [ ] `dvc status -c` en synchronisation.
 - [ ] Commits poussés ; `data/`, `mlruns/`, `.dagster/`, `docs/internal/` hors git.

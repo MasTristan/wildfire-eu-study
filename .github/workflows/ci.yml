@@ -20,10 +20,13 @@ jobs:
         run: uv sync --locked
 
       - name: Lint (ruff)
-        run: uv run ruff check src tests scripts
+        run: uv run ruff check .
 
       - name: Type-check (mypy)
         run: uv run mypy
+
+      - name: dbt project parses (no data)
+        run: cd dbt && uv run --project .. dbt parse --project-dir . --profiles-dir .
 
       - name: Test (pytest, no network, no data)
         run: uv run pytest

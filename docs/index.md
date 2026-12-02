@@ -1,7 +1,29 @@
 # Wildfire EU Study
 
-Les feux de végétation en Europe, de la donnée publique brute au rapport. Trois
-choses dans ce dépôt :
+Les feux de végétation en Europe, de la donnée publique brute au rapport. La v1
+était un rapport Power BI descriptif (où l'Europe brûle, quand, quels feux
+comptent) ; la v2 pose ce que la v1 ne pouvait pas dire, avec trois questions
+statistiques et leurs limites. Le rapport est en anglais, cette documentation en
+français.
+
+## Ce que j'ai trouvé
+
+- **Localiser les débuts de feu** ([Q1](models/q1-ignition-spike.md)) : le critère
+  écrit avant l'entraînement n'est pas atteint (gain de Brier de 7,9 % en 2022 pour
+  10 % exigés). Le gain du modèle vient du lieu et de l'activité récente, pas de la
+  météo. Espagne, Portugal et Grèce, 2019 à 2023 ; ce n'est pas une prévision.
+- **Taille des feux rares** ([Q2](models/q2-tail-risk.md)) : niveaux de retour
+  publiés pour 6 des 8 pays de l'UE étudiés. Aucun pour le Portugal ni la Grèce ;
+  ceux de la Croatie sont publiés alors que la loi y est rejetée par le test
+  d'adéquation.
+- **Météo et écarts d'une année à l'autre** ([Q3](models/q3-attribution.md)) :
+  environ 30 % de la variance interannuelle du log de la surface brûlée d'un pays.
+  Les jours de danger et le déficit hydrique de printemps tiennent ; la température
+  et la pluie sont indiscernables de zéro. Attribution statistique, pas causale.
+
+## Ce que contient le dépôt
+
+Trois choses :
 
 - **une plateforme de données** : huit sources publiques ingérées, un lake
   bronze, silver, gold orchestré par Dagster, la gold écrite par dbt sur
@@ -9,9 +31,8 @@ choses dans ce dépôt :
 - **un rapport Power BI de 13 pages** : dix pages descriptives, où chaque
   chiffre est une agrégation d'une source citée, et trois pages de modèles ;
 - **trois modèles statistiques** : occurrence des départs de feu (un essai
-  pré-enregistré dont le critère n'est pas atteint), taille des feux rares,
-  part de la météo dans la surface brûlée. Chaque table publiée est traçable
-  à un run MLflow.
+  pré-enregistré), taille des feux rares, météo et écarts de surface brûlée d'une
+  année à l'autre. Chaque table de modèle est traçable à un run MLflow.
 
 Périodes couvertes : périmètres EFFIS de 2016 à juillet 2026, feux déclarés
 en France (BDIFF) depuis 2006.

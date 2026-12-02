@@ -6,13 +6,16 @@ Run MLflow : `b47581300d4b4f2a828fffa5b76530e3` (expérience `q2_tail_risk`, run
 `tail_risk_gof` et `tail_risk_episodes` portent ce `run_id` sur chaque ligne.
 
 !!! abstract "En bref"
-    Dans les 8 pays de l'UE étudiés, la taille des grands épisodes de feu a une
-    queue lourde. Un niveau de retour à 10 et 20 ans est publié pour 6 pays, avec
-    un intervalle large (Espagne à 10 ans : 23 000 à 256 000 ha). Pas de chiffre
-    pour le Portugal ni la Grèce : la loi ajustée y est rejetée par le test
-    d'adéquation et sa forme dépasse 1. **Limite principale : dix ans de registre
-    et un seuil de 500 ha où le régime de queue n'est pas atteint partout.** À
-    lire comme un classement des pays par queue, pas comme une prévision.
+    Dans les 8 pays de l'UE étudiés, la queue ajustée des grands épisodes de feu
+    est lourde (forme positive), mais pour la Bulgarie, la Croatie et la Roumanie
+    l'intervalle ne la distingue pas d'une exponentielle. Un niveau de retour à 10
+    et 20 ans est publié pour 6 pays, avec un intervalle large (Espagne à 10 ans :
+    23 000 à 256 000 ha). Pas de chiffre pour le Portugal ni la Grèce : la loi
+    ajustée y est rejetée par le test d'adéquation et sa forme dépasse 1. Elle est
+    aussi rejetée pour la Croatie (p = 0,030), dont les niveaux restent publiés avec
+    cette réserve. **Limite principale : dix ans de registre et un seuil de 500 ha
+    où le régime de queue n'est pas atteint partout.** À lire comme un classement
+    des pays par queue, pas comme une prévision.
 
 ## Question
 
@@ -215,10 +218,27 @@ Stabilité du seuil, cinq pays :
 
 ![Forme ξ selon le seuil (200, 300, 500, 1 000 ha), intervalle à 95 %](../img/models/q2_threshold_stability.png)
 
+## Corrections après revue
+
+La première version de cette carte (commit `316f780`) estimait 20 pays sur 50, avec un
+seuil au quantile 90 des feux de chaque pays et un bootstrap des feux. Après la revue
+critique interne du 2026-11-09, menée avant la version 2.0 :
+
+- le périmètre publié est passé à 8 pays (UE27, au moins 8 années complètes et 30
+  épisodes au-dessus du seuil) ;
+- le seuil est devenu absolu (500 ha), les feux proches dans le temps sont regroupés en
+  épisodes et le bootstrap tire des années entières ;
+- le niveau à 10 ans du Portugal (286 596 ha, 4,2 fois le plus gros feu observé) n'est
+  plus publié.
+
+La comparaison chiffrée avant et après est dans Résultats.
+
 ## Reproduire
 
-Les chiffres ci-dessus sortent de ces commandes, lancées à la racine du dépôt
-(tables dans `data/lake/gold/model_out/`, locales et non versionnées).
+Les chiffres ci-dessus sortent de ces commandes, lancées à la racine du dépôt (tables
+versionnées dans `data/lake/gold/model_out/`). La commande du périmètre demande le
+schéma en étoile (`make fetch-data`), celle du run MLflow le dossier `mlruns/`, hors
+du dépôt.
 
 Tableau des cinq pays (feux, épisodes, forme, niveau à 10 ans, plus gros feu, `run_id`) :
 
