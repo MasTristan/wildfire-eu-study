@@ -2,7 +2,7 @@
 
 Les feux de végétation en Europe, de la donnée publique brute au rapport. La v1
 était un rapport Power BI descriptif (où l'Europe brûle, quand, quels feux
-comptent) ; la v2 pose ce que la v1 ne pouvait pas dire, avec trois questions
+comptent) ; la v2 pose ce que la v1 ne pouvait pas dire, avec quatre questions
 statistiques et leurs limites. Le rapport est en anglais, cette documentation en
 français.
 
@@ -20,6 +20,10 @@ français.
   environ 30 % de la variance interannuelle du log de la surface brûlée d'un pays.
   Les jours de danger et le déficit hydrique de printemps tiennent ; la température
   et la pluie sont indiscernables de zéro. Attribution statistique, pas causale.
+- **Escalade des feux** ([Q4](models/q4-escalation.md)) : parmi les feux de 30 ha et plus,
+  critère non atteint (conditions manquées : 1, 3) : gain positif sous la barre, G = 0,0246 sur
+  2024-2025 pour 0,05 exigés. Sans les variables locales tirées du centroïde du périmètre final,
+  le gain disparaît. Question conditionnelle et rétrospective, pas une prévision.
 
 ## Ce que contient le dépôt
 
@@ -30,9 +34,10 @@ Trois choses :
   DuckDB, des contrats de données et un test de parité ;
 - **un rapport Power BI de 13 pages** : dix pages descriptives, où chaque
   chiffre est une agrégation d'une source citée, et trois pages de modèles ;
-- **trois modèles statistiques** : occurrence des départs de feu (un essai
+- **quatre modèles statistiques** : occurrence des départs de feu (un essai
   pré-enregistré), taille des feux rares, météo et écarts de surface brûlée d'une
-  année à l'autre. Chaque table de modèle est traçable à un run MLflow.
+  année à l'autre, escalade des feux de 30 à 500 ha (un protocole pré-enregistré, dans
+  `notebooks/escalation/`). Chaque table de modèle de Q1 à Q3 est traçable à un run MLflow.
 
 Périodes couvertes : périmètres EFFIS de 2016 à juillet 2026, feux déclarés
 en France (BDIFF) depuis 2006.

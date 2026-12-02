@@ -1,0 +1,9 @@
+measure,value,n
+share of invalid perimeter geometries (repaired for point tests),5.27176e-05,18969
+share of centroids outside their own perimeter,0.0541937,18969
+share with a vertex more than 5 km from the centroid,0.0167115,18969
+share with a vertex more than 10 km from the centroid,0.00305762,18969
+share of perimeters whose vertices fall in 2 or more cells of 0.5 deg,0.0778639,18969
+share of perimeters whose vertices fall in 3 or more cells of 0.5 deg,0.0030049,18969
+share of perimeters whose vertices fall in 2 or more cells of 0.25 deg,0.147082,18969
+share of perimeters whose vertices fall in 3 or more cells of 0.25 deg,0.00938373,18969

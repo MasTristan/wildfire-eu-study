@@ -1,0 +1,6 @@
+fires,days,variable,chunks,missing_chunks,total_mb,mb_per_chunk
+718,38,2m_temperature,912,0,2117.88,2.32223
+718,38,2m_dewpoint_temperature,912,0,2140.36,2.34689
+718,38,10m_u_component_of_wind,912,0,3029.18,3.32147
+718,38,10m_v_component_of_wind,912,0,3047.86,3.34195
+718,38,total_precipitation,912,0,1722.29,1.88848

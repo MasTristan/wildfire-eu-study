@@ -1,0 +1,2 @@
+finished_on,workers,workers_at_end,cells,on_disk_before_this_run,fetched_in_this_run,failed_requests,cells_missing,run_hours,total_gb_on_disk,period
+2026-12-02,2,2,3302,2077,1225,0,0,6.8114,6.77514,2017-12-01/2026-01-02

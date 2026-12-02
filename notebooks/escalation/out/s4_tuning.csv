@@ -1,0 +1,5 @@
+model,radius_km,weight,num_leaves,min_data_in_leaf,lambda_l2,feature_fraction,iterations,log_loss,bound_reached
+b3,25,30,,,,,,,
+full,,,31,200,1,1,207,0.2295952849,False
+b2,,,7,50,1,1,201,0.246658924,False
+b4,,,7,200,10,1,203,0.2409745318,False

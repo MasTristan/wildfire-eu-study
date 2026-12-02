@@ -53,12 +53,13 @@ def ensure_cached() -> Path:
     return cache
 
 
-def load_country_polygons(dissolve: bool = False) -> gpd.GeoDataFrame:
+def load_country_polygons(dissolve: bool = False, path: Path | None = None) -> gpd.GeoDataFrame:
     """Tracked countries only, with a reliable `country_key` (ISO 3166-1 alpha-2).
 
     Set dissolve=True to get exactly one row per country (multipart geometry).
+    `path` reads an existing copy of the file instead of the download cache.
     """
-    gdf = gpd.read_file(ensure_cached(), columns=["ISO_A2", "ISO_A2_EH"])
+    gdf = gpd.read_file(path or ensure_cached(), columns=["ISO_A2", "ISO_A2_EH"])
     code = gdf["ISO_A2_EH"].where(
         gdf["ISO_A2_EH"].notna() & (gdf["ISO_A2_EH"] != _SENTINEL), gdf["ISO_A2"]
     )

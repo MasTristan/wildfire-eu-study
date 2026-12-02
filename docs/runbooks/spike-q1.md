@@ -1,8 +1,8 @@
 # Procédure : terminer le spike Q1
 
-> **Procédure exécutée du 7 au 9 novembre 2026, conservée pour la traçabilité.** Le spike est terminé : son verdict est dans `notebooks/spike_q1/VERDICT.md`, sa carte de modèle dans [Q1](../models/q1-ignition-spike.md). La branche de travail citée ci-dessous a été fusionnée dans `main`.
+> **Procédure exécutée du 7 au 9 novembre 2026, conservée pour la traçabilité.** Le spike est terminé : son verdict est dans `notebooks/spike_q1/VERDICT.md`, sa carte de modèle dans [Q1](../models/q1-ignition-spike.md). Le travail a été fusionné dans `main`.
 
-Exécution : poste local Windows natif, sur la branche `spike-q1` (recréée depuis `main` le 2026-11-07). Chaque étape donne la commande, le
+Exécution : poste local Windows natif, sur une branche de travail issue de `main` (7 novembre 2026). Chaque étape donne la commande, le
 résultat attendu, la vérification et la conduite à tenir en cas d'écart.
 Règle générale : une étape dont la vérification échoue se relance une fois
 à l'identique ; si elle échoue encore, on s'arrête et on rapporte le message
@@ -13,7 +13,7 @@ de modélisation.
 
 ```powershell
 git fetch origin
-git checkout -B spike-q1 origin/spike-q1
+git checkout main
 git log --oneline -1
 uv sync
 uv run pytest -q
@@ -63,7 +63,7 @@ moins de 74 fichiers. Sinon, laisser l'étape 1 finir et passer à l'étape 2.
 
 ```powershell
 git fetch origin
-git checkout -B spike-q1 origin/spike-q1
+git checkout main
 uv sync
 uv run python notebooks/spike_q1/s02c_download_era5_arco.py --check
 ```
@@ -109,7 +109,6 @@ une différence de convention d'horodatage à trancher côté cloud.
 ```powershell
 git add notebooks/spike_q1/PROTOCOL.md
 git commit -m "docs(spike): amendment 3, ARCO-ERA5 for the months the CDS did not deliver"
-git push origin spike-q1
 ```
 
 6. Remplir les mois manquants :
@@ -203,7 +202,6 @@ modification des seuils.
 git add notebooks/spike_q1/out notebooks/spike_q1/VERDICT.md
 git status --short
 git commit -m "spike(q1): verdict, metrics, reliability, concordance and timings"
-git push origin spike-q1
 git log --oneline -1
 ```
 
@@ -237,7 +235,6 @@ Puis éditer `data/reference/v1/manifest.json` : ajouter sous
 ```powershell
 git add data/reference/v1/manifest.json
 git commit -m "chore(parity): re-freeze fact_hotspot_countrymonth after the FIRMS window fix"
-git push origin spike-q1
 Copy-Item dist/gold-v1.zip dist/gold-v1-ref-2026-11.zip
 gh release upload v1.0 dist/gold-v1-ref-2026-11.zip
 ```
@@ -261,7 +258,7 @@ modifié par cette étape.
 
 ```powershell
 git fetch origin
-git checkout -B spike-q1 origin/spike-q1
+git checkout main
 uv run python notebooks/spike_q1/s08_exploratory.py
 ```
 
@@ -295,7 +292,6 @@ ajouter une phrase par analyse, appliquant la règle de lecture écrite dans
 ```powershell
 git add notebooks/spike_q1/out/exploratory_*.csv notebooks/spike_q1/VERDICT.md
 git commit -m "docs(spike): exploratory analyses E1 to E3 after the verdict"
-git push origin spike-q1
 ```
 
 Aucune ligne d'attribution dans le message de commit. Rapporter les trois
@@ -313,7 +309,7 @@ pré-déclaré.
 
 ```powershell
 git fetch origin
-git checkout -B spike-q1 origin/spike-q1
+git checkout main
 uv run python notebooks/spike_q1/s08_exploratory.py
 ```
 
@@ -350,7 +346,6 @@ Dans `VERDICT.md`, section 11 :
 ```powershell
 git add notebooks/spike_q1/out/exploratory_*.csv notebooks/spike_q1/VERDICT.md
 git commit -m "docs(spike): exploratory analyses rerun with the shared training sample, E4 seed sensitivity"
-git push origin spike-q1
 ```
 
 Aucune ligne d'attribution. Rapporter la sortie de la vérification de

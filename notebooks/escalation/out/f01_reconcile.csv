@@ -1,0 +1,13 @@
+check,value
+raw features in the GeoJSON pages,102440
+unique ids,102417
+ids with a mapped country,102414
+EFFIS rows in fact_fireevent,102414
+BDIFF rows in fact_fireevent,52811
+EFFIS rows of 500 ha or more in fact_fireevent,3742
+ids joined to fact_fireevent,102414
+joined rows with a different date,0
+joined rows with a different area,0
+joined rows with a centroid latitude off by more than 1e-6,0
+rows with a non-integer AREA_HA,0
+rows with AREA_HA = 0,975

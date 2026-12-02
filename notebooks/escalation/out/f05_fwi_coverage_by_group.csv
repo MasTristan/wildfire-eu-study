@@ -1,0 +1,6 @@
+group,n,after_fwi_files,outside_grid,missing_at_nearest_point,recovered_by_a_neighbour,missing_after_neighbour,files_cover_the_7_previous_days,before_2016_in_the_7_previous_days,share_missing_at_nearest_point,share_missing_after_neighbour
+balkans_grece,9765,0,0,3,3,0,9765,0,0.00030722,0
+france_italie,6263,0,0,52,52,0,6263,0,0.00830273,0
+iberie,4986,0,0,29,29,0,4986,0,0.00581629,0
+nord_centre,1570,0,0,0,0,0,1570,0,0,0
+turquie_chypre,3198,0,0,0,0,0,3198,0,0,0

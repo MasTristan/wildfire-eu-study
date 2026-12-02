@@ -1,0 +1,8 @@
+measure,value,n_fires_with_detection,n_fires
+share where the first detections and the centroid fall in different 0.5 deg cells,0.0171731,2271,3051
+share where the first detections and the centroid fall in different 0.25 deg cells,0.0303831,2271,3051
+share with first detections more than 1 km from the centroid,0.122853,2271,3051
+share with first detections more than 2 km from the centroid,0.0422721,2271,3051
+share with first detections more than 5 km from the centroid,0.00924703,2271,3051
+share with first detections more than 10 km from the centroid,0.00220167,2271,3051
+share where FWI of day J differs by more than 5 between the two positions,0.00573698,2271,3051

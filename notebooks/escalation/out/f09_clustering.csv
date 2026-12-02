@@ -1,0 +1,5 @@
+radius_km,window,fires,with_a_neighbour,share
+10,previous_1_7_days,18969,5669,0.298856
+10,same_day,18969,4600,0.242501
+25,previous_1_7_days,18969,9756,0.514313
+25,same_day,18969,7356,0.387791

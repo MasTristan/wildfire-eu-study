@@ -5,7 +5,7 @@ spike's committed outputs (`notebooks/spike_q1/out`), writes PNG files to
 `docs/img/models/`. Nothing is recomputed: every plotted number is a cell of
 one of those tables, so a figure and the card that cites it cannot disagree.
 
-    uv run python scripts/model_figures.py [--only q1|q2|q3]
+    uv run python scripts/model_figures.py [--only q1|q2|q3|q4]
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ from src import lake  # noqa: E402
 
 OUT_DIR: Path = lake.ROOT / "docs" / "img" / "models"
 SPIKE_OUT: Path = lake.ROOT / "notebooks" / "spike_q1" / "out"
+ESCALATION_HOLDOUT: Path = lake.ROOT / "notebooks" / "escalation" / "out" / "holdout"
 
 INK = "#222222"
 GREY = "#8a8a8a"
@@ -368,23 +369,69 @@ def q1_spatial_blocks() -> Path:
     return _save(fig, "q1_spatial_blocks.png")
 
 
+def q4_gain(holdout: Path = ESCALATION_HOLDOUT) -> Path:
+    """Gain G of the single pass on 2024-2025, pooled and by year, then the variants, against the 0.05 bar.
+
+    Reads `gains.csv` of the frozen holdout outputs; the interval is the main bootstrap (ISO week x country).
+    """
+    g = pd.read_csv(holdout / "gains.csv")
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.6, 3.9), gridspec_kw={"width_ratios": [1, 1.25]})
+    rows = g[g["analysis"] == "main"].set_index("scope").loc[["pooled", "2024", "2025"]]
+    labels = ["2024-2025 réunies", "2024", "2025"]
+    x = np.arange(len(rows))
+    err = [rows["gain"] - rows["low_week_country"], rows["high_week_country"] - rows["gain"]]
+    left.errorbar(x, rows["gain"], yerr=err, fmt="o", color=BLUE, ecolor=BLUE, capsize=4, ms=6)
+    left.axhline(0.05, color=ORANGE, lw=1.2, ls="--")
+    left.text(2.45, 0.0505, "barre de 0,05 (réuni)", color=ORANGE, ha="right", va="bottom", fontsize=8.5)
+    left.axhline(0.02, color=GREY, lw=1.0, ls=":")
+    left.text(2.45, 0.0205, "0,02 (chaque année)", color=GREY, ha="right", va="bottom", fontsize=8.5)
+    left.axhline(0, color=GREY, lw=0.9)
+    left.set_xticks(x, labels=labels)
+    left.set_xlim(-0.5, 2.5)
+    left.set_ylabel("Gain de Brier G face à la meilleure référence")
+    left.set_title("Analyse principale", loc="left", fontsize=10.5, color=INK)
+    left.grid(axis="x", visible=False)
+    order = [("main", "Modèle complet"), ("j1", "J-1 (sans la météo de J)"), ("ns", "NS (sans variables locales)"),
+             ("pp", "PP (limite haute rétrospective)")]
+    pooled = g[g["scope"] == "pooled"].set_index("analysis").loc[[k for k, _ in order]]
+    y = np.arange(len(order))
+    err = [pooled["gain"] - pooled["low_week_country"], pooled["high_week_country"] - pooled["gain"]]
+    colors = [BLUE, SKY, ORANGE, GREY]
+    for yi, color, (_, r) in zip(y, colors, pooled.iterrows(), strict=True):
+        right.errorbar(r["gain"], yi, xerr=[[r["gain"] - r["low_week_country"]], [r["high_week_country"] - r["gain"]]],
+                       fmt="o", color=color, ecolor=color, capsize=4, ms=6)
+    right.axvline(0.05, color=ORANGE, lw=1.2, ls="--")
+    right.axvline(0, color=GREY, lw=0.9)
+    right.set_yticks(y, labels=[lab for _, lab in order])
+    right.invert_yaxis()
+    right.set_xlabel("Gain de Brier G, 2024-2025 réunies")
+    right.set_title("Variantes", loc="left", fontsize=10.5, color=INK)
+    right.grid(axis="y", visible=False)
+    fig.suptitle("Q4 : gain du passage unique sur le holdout 2024-2025, intervalle à 95 % (bootstrap semaine ISO x pays)",
+                 x=0.01, ha="left", fontsize=10.5, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    return _save(fig, "q4_gain.png")
+
+
 def build_all(model_out: Path | None = None, only: str | None = None) -> list[Path]:
-    """Every figure, or only those of one question (only = "q1", "q2" or "q3")."""
+    """Every figure, or only those of one question (only = "q1", "q2", "q3" or "q4")."""
     src = model_out or lake.GOLD_MODEL_OUT
     builders = {
         "q2": [q2_return_levels, q2_shape, q2_threshold_stability, q2_qq],
         "q3": [q3_coefficients, q3_observed_vs_adjusted, q3_robustness],
         "q1": [q1_reliability, q1_pr_auc],
     }
-    todo = [only] if only else list(builders)
+    todo = [only] if only and only in builders else ([] if only else list(builders))
     out = [fn(src) for q in todo for fn in builders[q]]
     if only in (None, "q1"):
         out.append(q1_spatial_blocks())
+    if only in (None, "q4"):
+        out.append(q4_gain())
     return out
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["q1", "q2", "q3"], help="rebuild the figures of one question only")
+    parser.add_argument("--only", choices=["q1", "q2", "q3", "q4"], help="rebuild the figures of one question only")
     for p in build_all(only=parser.parse_args().only):
         print(p.relative_to(lake.ROOT))

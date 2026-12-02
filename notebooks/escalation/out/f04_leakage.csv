@@ -1,0 +1,37 @@
+table,column,status,reason,replacement,source
+perimetres EFFIS,id,identifiant,"numéro attribué à la cartographie, porte l'ordre de traitement",aucun,
+perimetres EFFIS,FIREDATE,sous condition,définit le jour J ; l'heure suit l'instant de cartographie ou de détection et change de format en 2020,"date seule, jamais l'heure",table EFFIS
+perimetres EFFIS,FINALDATE,interdit,"durée du feu, connue après",aucun,
+perimetres EFFIS,LASTUPDATE,interdit,"date de traitement, postérieure au feu",aucun,
+perimetres EFFIS,COUNTRY,sous condition,"connu au départ, mais attribué depuis le périmètre final",pays du point de départ (Natural Earth),local : data/raw/reference
+perimetres EFFIS,PROVINCE,interdit,"dérivée du périmètre, niveau fin qui mémorise les lieux",aucun,
+perimetres EFFIS,COMMUNE,interdit,"dérivée du périmètre, quasi identifiant",aucun,
+perimetres EFFIS,AREA_HA,cible,surface finale : cible et filtre de population,aucun,
+perimetres EFFIS,BROADLEA,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,CONIFER,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,MIXED,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,SCLEROPH,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,TRANSIT,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,OTHERNATLC,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,AGRIAREAS,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,ARTIFSURF,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,OTHERLC,interdit,part dans le périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+perimetres EFFIS,PERCNA2K,interdit,part Natura 2000 du périmètre final,"part Natura 2000 autour du point (UE seulement), ou abandon",à télécharger (AEE)
+perimetres EFFIS,CLASS,interdit,état de consolidation du périmètre,aucun,
+perimetres EFFIS,geometry,interdit,forme finale ; son centroïde sert de position faute de mieux,"premier hotspot VIIRS, ou agrégation sur un voisinage large",à télécharger (archive FIRMS)
+fact_fireevent,fire_event_key,identifiant,contient l'id EFFIS,aucun,
+fact_fireevent,source_key,identifiant,constante dans la population EFFIS,aucun,
+fact_fireevent,country_key,sous condition,"connu au départ, mais attribué depuis le périmètre final",pays du point de départ (Natural Earth),local : data/raw/reference
+fact_fireevent,commune_key,interdit,"vide pour EFFIS, quasi identifiant pour BDIFF",aucun,
+fact_fireevent,firedate_key,sous condition,définit le jour J ; l'heure suit l'instant de cartographie ou de détection et change de format en 2020,"date seule, jamais l'heure",table EFFIS
+fact_fireevent,cause_key,interdit,"BDIFF seulement, établie après enquête",aucun,
+fact_fireevent,landcover_dominant_key,interdit,classe majoritaire du périmètre final,"occupation du sol autour du point de départ, millésime antérieur à l'année du feu (C3S/CCI 300 m ou CORINE)",à télécharger
+fact_fireevent,area_ha,cible,surface finale : cible et filtre de population,aucun,
+fact_fireevent,ba_class,interdit,état de consolidation du périmètre,aucun,
+fact_fireevent,pct_natura2000,interdit,part Natura 2000 du périmètre final,"part Natura 2000 autour du point (UE seulement), ou abandon",à télécharger (AEE)
+fact_fireevent,centroid_lat,interdit,forme finale ; son centroïde sert de position faute de mieux,"premier hotspot VIIRS, ou agrégation sur un voisinage large",à télécharger (archive FIRMS)
+fact_fireevent,centroid_lon,interdit,forme finale ; son centroïde sert de position faute de mieux,"premier hotspot VIIRS, ou agrégation sur un voisinage large",à télécharger (archive FIRMS)
+variable derivee,feux EFFIS récents au voisinage,interdit,le périmètre voisin n'est pas publié le jour J ; leçon du spike Q1,"aucun ; au plus des hotspots VIIRS antérieurs à J, en analyse déclarée à part",à télécharger
+variable derivee,climatologie des grands feux du lieu,sous condition,"utilise la cible : années d'apprentissage seulement, année de la ligne exclue","référence B3, hors du modèle principal",table EFFIS
+variable derivee,nombre de feux le même jour,interdit,connu seulement après cartographie de tous les feux du jour,aucun,
+variable derivee,FWI et météo après J,interdit,postérieurs au départ,"valeurs de J-1 et avant, jour J en variante déclarée","FWI local, ERA5"

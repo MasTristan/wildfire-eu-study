@@ -1,0 +1,12 @@
+check,value
+duplicated ids in the raw pages (dropped),23
+ids sharing date and exact geometry with an earlier id,0
+"ids sharing the exact geometry with an earlier id, any date",0
+"ids sharing country, date, area and centroid rounded to 0.001 deg",2
+"candidate population, all full years",25782
+population fires whose perimeter intersects another within 0 days,301
+population fires whose perimeter intersects another within 3 days,585
+population fires whose perimeter intersects another within 10 days,1011
+population fires with another centroid within 5 km and 0 days,3813
+population fires with another centroid within 5 km and 1 days,5598
+population fires with another centroid within 5 km and 3 days,7287
