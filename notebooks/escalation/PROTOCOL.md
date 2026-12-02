@@ -529,6 +529,25 @@ Mises en cohérence : S6 identifie la Turquie par le code EFFIS ; passé le prem
 couverture de l'occupation du sol en Turquie n'est plus corrigée, ce qui restreint la section 12 ;
 `fire_id` rejoint les variables interdites.
 
+### Amendement 3, 2026-12-02, avant le passage unique
+
+Le holdout n'est pas lu. Les chiffres cités sont ceux de `out/s4_results.csv` et `out/s4_facts.csv`,
+calculés sur 2018-2023 seulement. Le critère, l'analyse principale et toutes les autres règles sont
+inchangés. Le « amendement 3 » des sections 4 et 12 (rasters CORINE officiels pour la Turquie) n'a pas
+été fait : la règle de la Turquie reste celle de l'amendement 2.
+
+| N° | Changement (sections) | Avant | Raison |
+|---|---|---|---|
+| 1 | S4 est faite en développement, avant le passage, sur les plis (Espagne, Portugal, Grèce, 2021-2023, 1 412 feux dont 170 positifs à 500 ha) ; le verdict du passage la déclare « faite en développement » et renvoie à `out/s4_results.csv` ; pas de volet sur le holdout (10) | « non faite », extraction aux positions VIIRS à prévoir | l'extraction aux positions VIIRS a été faite (météo, FWI, SPEI-3, variables statiques, `pays` et score B3 à la position) |
+
+Résultat, sans lecture au-delà des chiffres : G réuni 0,0531 aux centroïdes et 0,0566 aux positions
+VIIRS, écart +0,0035 (intervalle à 95 % de -0,0097 à +0,0169, bootstrap par blocs semaine x pays, mêmes
+tirages). Décalage entre centroïde et position VIIRS : médiane 0,38 km, moyenne 0,66 km, maximum
+13,9 km ; 48 feux changent de cellule ERA5 et 8 de pays.
+
+Limite : avec un décalage médian de 0,38 km et un disque de 5 km, S4 teste la position exacte, pas
+l'emprise du périmètre final à l'intérieur du disque.
+
 ## Annexe : calcul de précision
 
 Aucune donnée lue. Population synthétique : logit(m) = a + s_r z1 + s_e z2 ; la référence prédit
