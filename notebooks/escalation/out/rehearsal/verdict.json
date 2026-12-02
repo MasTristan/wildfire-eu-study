@@ -1,0 +1,14 @@
+{
+ "met": true,
+ "headline": "critère atteint, porté par les variables locales tirées du centroïde du périmètre final",
+ "conditions": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true
+ },
+ "modality": null,
+ "mentions": [
+  "porté par les variables locales tirées du centroïde du périmètre final"
+ ]
+}
