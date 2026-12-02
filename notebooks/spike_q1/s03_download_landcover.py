@@ -1,8 +1,8 @@
 """Step 1c: static surface description for the mesh (vegetation cover and type, orography).
 
 CORINE needs a Copernicus Land account, ESA CCI land cover needs a licence the
-account owner must accept on the CDS website, and the brief's fallback (EFFIS
-perimeter cover fractions) would use post-J fire information. The spike therefore
+account owner must accept on the CDS website, and the fallback of using EFFIS
+perimeter cover fractions would use post-J fire information. The spike therefore
 takes the static ERA5 surface fields from `reanalysis-era5-single-levels` (same
 licence as the other ERA5 data): high and low vegetation cover and type, land-sea
 mask, geopotential. Static, leakage-free, 0.25 deg. Documented as a CORINE
