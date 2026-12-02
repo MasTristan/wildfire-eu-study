@@ -278,7 +278,7 @@ exploitée : le rapporter, c'est un résultat, pas une erreur).
 
 ## 8. Bascule Power BI
 
-> **Action du propriétaire.** Cette étape demande Power BI Desktop, une application graphique qui ne se pilote pas en ligne de commande. L'exécutant ne la tente pas : il exécute les autres étapes, puis rapporte cette étape comme « en attente du propriétaire ».
+> **Action manuelle.** Cette étape demande Power BI Desktop, une application graphique qui ne se lance pas en ligne de commande. Elle se fait à la main, après les autres étapes.
 
 Dans `powerbi/WildfireEU.SemanticModel/definition/expressions.tmdl`, faire
 pointer `DataFolder` sur le chemin absolu de `data/lake/gold/star`. Ouvrir
