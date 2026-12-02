@@ -133,8 +133,8 @@ def run_program(assembly: features.Assembly, split: spec.Split, settings: spec.S
                                            predictions.base_rates[a.target, "all"], settings, token)
     sensitivities = []
     for name, config in spec.SENSITIVITIES.items():
-        if "not_run" in config:
-            sensitivities.append({"sensitivity": name, "status": config["not_run"]})
+        if "status" in config:
+            sensitivities.append({"sensitivity": name, "status": config["status"]})
             continue
         if config["analysis"] not in scored:
             sensitivities.append({"sensitivity": name, "status": "variante non faite : colonnes absentes"})
@@ -235,7 +235,7 @@ def verdict_text(assembly: features.Assembly, split: spec.Split, c: metrics.Crit
               f"des années d'ajustement." for r in beyond.itertuples()]
     bound = tables["tuning.csv"].query("bound_reached")
     lines += [f"- Borne d'itérations atteinte : {r.model} ({r.target})." for r in bound.itertuples()]
-    lines += [f"- S4 : {spec.SENSITIVITIES['S4']['not_run']}."]
+    lines += [f"- S4 : {spec.SENSITIVITIES['S4']['status']}."]
     if token is not None and token.attempts > 1:
         lines += [f"- Passage relancé après un arrêt antérieur à toute métrique ({token.attempts} démarrages)."]
     lines += ["", "## Limites", "", *[f"- {limit}" for limit in LIMITS], ""]

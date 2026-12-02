@@ -229,7 +229,8 @@ SENSITIVITIES: dict[str, dict[str, str]] = {  # section 10
     "S2": {"analysis": "main", "subset": "june_september"},
     "S3_10km": {"analysis": "main", "subset": "isolated_10km"},
     "S3_25km": {"analysis": "main", "subset": "isolated_25km"},
-    "S4": {"not_run": "demande une extraction complémentaire aux positions VIIRS, non faite"},
+    "S4": {"status": "faite en développement (plis 2021-2023, ES, PT, GR), voir out/s4_results.csv ; "
+           "pas de volet sur le holdout"},
     "S5": {"analysis": "main", "blocks": "week"},
     "S6": {"analysis": "main", "subset": "without_turkey"},
 }
