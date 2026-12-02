@@ -10,3 +10,11 @@ Chaque essai est consigné avec sa date. Aucun ne modifie à lui seul le modèle
 - Analyses déclarées E1 à E6 calculées dans ce passage ; aucun autre essai, aucune variable, grille
   ni algorithme essayés en dehors du protocole. Aucune donnée de 2024-2025 lue.
 - Journalisation MLflow : `m11_mlflow.py` (expérience `escalation-development`).
+
+## 2026-12-02 : sensibilité S4 (position VIIRS), phase de développement
+
+- Commandes : `m12_viirs_positions.py`, `m13_viirs_features.py download` puis `features`,
+  `m14_viirs_s4.py tune` puis `score`. Espagne, Portugal, Grèce, années de test des plis (2021-2023).
+- Modèles des plis réglés sur les trois plis du protocole (centroïdes), mêmes feux scorés au
+  centroïde puis à la position VIIRS. Pas de volet sur le holdout ; aucune cible 2024-2025 lue.
+- Huit cellules ERA5 supplémentaires demandées au même jeu de données CDS, rangées à part.
