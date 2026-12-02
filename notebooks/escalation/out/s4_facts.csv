@@ -1,0 +1,15 @@
+fact,value
+fires,1412
+positives_y500,170
+mean_distance_km,0.6611117429
+median_distance_km,0.3765505
+max_distance_km,13.870938
+era5_cell_changed,48
+fwi_cell_changed,25
+country_changed,8
+model_columns_missing_centroid,3
+model_columns_missing_viirs,3
+b3_radius_km,25
+b3_weight,30
+new_cells_downloaded,8
+fires_with_new_cell,8
